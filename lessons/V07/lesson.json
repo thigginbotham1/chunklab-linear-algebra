@@ -1,0 +1,16 @@
+{
+  "id": "V07",
+  "title": "Span",
+  "summary": "Reachability and determinants with mathematical span tests",
+  "status": "accepted",
+  "entry": "index.html",
+  "representations": [
+    "geometric",
+    "algebraic",
+    "basis vectors",
+    "mapping",
+    "everyday language"
+  ],
+  "format": "standalone-html",
+  "revisionPolicy": "Preserve accepted lesson; propose changes separately"
+}
