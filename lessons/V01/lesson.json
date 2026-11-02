@@ -1,0 +1,58 @@
+{
+  "id": "V01",
+  "title": "Vectors and Representations",
+  "version": "0.2",
+  "example": {
+    "start": [
+      1,
+      1
+    ],
+    "end": [
+      4,
+      3
+    ],
+    "components": [
+      3,
+      2
+    ]
+  },
+  "modes": [
+    "symbolic",
+    "numerical",
+    "geometric",
+    "mapping"
+  ],
+  "future_mode": "basis-vector in V02",
+  "mastery": "initial evidence only; delayed retrieval not implemented",
+  "prototype_version": "0.3",
+  "learning_cycle": [
+    "experience",
+    "discover",
+    "explain",
+    "construct",
+    "retrieve",
+    "connect",
+    "apply",
+    "review"
+  ],
+  "assessments": [
+    "displacement-invariance",
+    "independent-retrieval",
+    "point-vs-vector",
+    "transfer"
+  ],
+  "schema_comparison": {
+    "compares": [
+      "point",
+      "displacement_vector",
+      "coordinate_tuple"
+    ],
+    "activity_steps": [
+      "shared",
+      "different",
+      "connection",
+      "selection"
+    ],
+    "standard": "design/compare_connect_standard_v0.4.md"
+  }
+}
