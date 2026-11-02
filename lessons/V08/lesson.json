@@ -1,0 +1,16 @@
+{
+  "id": "V08",
+  "title": "Linear Independence and Rank",
+  "summary": "Redundancy, nontrivial zero combinations, rank and independence",
+  "status": "accepted",
+  "entry": "index.html",
+  "representations": [
+    "geometric",
+    "algebraic",
+    "basis vectors",
+    "mapping",
+    "everyday language"
+  ],
+  "format": "standalone-html",
+  "revisionPolicy": "Preserve accepted lesson; propose changes separately"
+}
