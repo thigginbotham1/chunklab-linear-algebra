@@ -1,0 +1,26 @@
+{
+  "id": "V03",
+  "title": "Zero Vector",
+  "version": "0.6",
+  "prerequisites": [
+    "V01",
+    "V02"
+  ],
+  "representation_modes": [
+    "geometric",
+    "symbolic",
+    "numerical",
+    "basis",
+    "mapping"
+  ],
+  "learning_cycle": [
+    "experience",
+    "discover",
+    "explain",
+    "construct",
+    "retrieve",
+    "compare_connect",
+    "apply"
+  ],
+  "review": "Review01"
+}
