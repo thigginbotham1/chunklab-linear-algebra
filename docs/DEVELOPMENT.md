@@ -1,0 +1,30 @@
+# Linear ChunkLab development guide
+
+## Lesson layout
+
+Each accepted lesson lives in `lessons/VXX/` with:
+- `index.html` — interactive lesson, runnable offline
+- `lesson.json` — machine-readable lesson information
+- `specification.md` — instructional intent and design notes
+
+Cumulative assessments live under `reviews/`. The root `index.html` is a lightweight offline launcher. These files do not yet share a student progress system.
+
+## Instructional design
+
+Experience → notice/predict → build the chunk → translate views → calculate/justify → retrieve/apply.
+
+The original five perspectives are geometric, algebraic, basis vectors, mapping, and everyday language. Starting with V09, add matrices as the sixth perspective when applicable. Do not claim a feature is present in older lessons until implemented.
+
+Terminology, calculation methods, and mathematical tests must be taught before they appear in explanation or feedback.
+
+## Review and approval workflow
+
+Use a development branch for each lesson or substantial revision. Only merge reviewed/accepted changes into `main`. Preserve working original lessons, their questions and interactions. Review the lesson in a browser, not just by reading code. One lesson per day is a tentative target, not a deadline.
+
+## Student data
+
+Progress, competence, and spaced review are planned. They are **not implemented** by this repository organization change. Future updates must preserve a learner's local progress and work offline.
+
+## Recovery provenance
+
+V01–V03 and Review01 came from uploaded recovered project archives. V04–V08 were copied without modification from previously committed standalone HTML versions. All previous files are preserved in Git history.
