@@ -18,7 +18,7 @@ input[type=range]{accent-color:#165679}
 .mathlabel{color:#456b86}.focus{color:#165679}
 a{color:#1768a2}
 .pill{background:#eaf1f8;color:#203044}
-svg{background:#fbfdff;border:1px solid #d7e1ea}
+svg{background:#0b1a2d;border:1px solid #d7e1ea}
 </style></head><body><main><div class="eyebrow">ChunkLab · Offline lesson prototype 0.4</div><h1>V01 · What is a vector?</h1><p class="muted">One mathematical idea, several representations. Explore it, discover the relationship, construct a chunk, retrieve it, and connect it to what you already know.</p>
 <section class="panel"><div class="eyebrow">Explore one example</div><h2>One displacement, different views</h2><div class="tabs" id="tabs"><button data-mode="geometric" class="active">Geometric</button><button data-mode="symbolic">Symbolic</button><button data-mode="numerical">Numerical</button><button data-mode="mapping">Mapping</button></div><div id="modeContent" aria-live="polite"></div><p class="muted">Change modes at any time. The underlying vector is always (3, 2) in the fixed standard coordinate system.</p></section>
 <section class="panel"><div class="eyebrow">Discover</div><h2>Does moving the arrow change the vector?</h2><p>Move the arrow's starting point. Its length and direction stay the same.</p><label>Shift arrow right: <output id="shiftValue">0</output> grid units</label><input type="range" min="-1" max="3" value="0" step="1" id="shift"><div id="shiftGraph"></div><p id="shiftExplanation" class="hint">Moving the arrow without turning or stretching it preserves the displacement vector.</p></section>
