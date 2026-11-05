@@ -2,6 +2,26 @@
 :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#e8eef7;background:#0b1424}*{box-sizing:border-box}body{margin:0}main{max-width:920px;margin:auto;padding:24px}h1{font-size:clamp(1.8rem,4vw,2.7rem);margin:.2em 0}p{line-height:1.6}.muted{color:#a9bcd3}.eyebrow{font-size:.8rem;letter-spacing:.12em;color:#85c7f7;text-transform:uppercase}.panel{background:#14243b;border:1px solid #354967;border-radius:16px;padding:20px;margin:18px 0}.tabs{display:flex;flex-wrap:wrap;gap:8px}button{background:#243c5c;color:#f1f6ff;border:1px solid #537093;border-radius:9px;padding:10px 14px;font:inherit;cursor:pointer}button:hover,.active{background:#2d6698}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #83cafa}input,textarea{width:100%;background:#0e1d31;color:#fff;border:1px solid #657991;border-radius:8px;padding:10px;font:inherit}input[type=range]{accent-color:#76d4ff}textarea{min-height:75px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:650px){.grid{grid-template-columns:1fr}}.math{font-family:Cambria,Georgia,serif;font-size:1.45rem}.hidden{display:none}.hint{background:#152f43;padding:12px;border-radius:10px;margin:10px 0}.good{color:#94e7ad}.bad{color:#ffb8a9}.option{display:block;width:100%;text-align:left;margin:8px 0}svg{width:100%;max-width:560px;height:auto;background:#0b1a2d;border-radius:12px}footer{font-size:.85rem;color:#a9bcd3;margin:35px 0}a{color:#a9d9ff}label{display:block;margin:8px 0}
 
 .worktabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.worktabs button{flex:1;min-width:130px}.formula{font-family:Cambria,Georgia,serif;font-size:1.23rem;line-height:1.8;white-space:normal;overflow-wrap:anywhere}.rowstep{padding:11px;margin:9px 0;border-left:3px solid #72bfe9;background:#101e32;border-radius:5px}.answergrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.mathlabel{font-size:.85rem;color:#b4d0e7}.focus{color:#a6e6ff}.workedgraphic{background:#101d30;border-radius:10px;padding:12px}button:disabled{opacity:.6} @media(max-width:600px){.answergrid{grid-template-columns:1fr}}
+
+/* Shared light course theme: visual styling only; lesson behavior unchanged. */
+:root{color:#203044;background:#f3f6fa;color-scheme:light}
+body{background:#f3f6fa;color:#203044}
+main{max-width:1080px}
+.panel{background:#fff;border-color:#dbe3ed;border-radius:14px}
+.muted,footer{color:#56718b}
+.eyebrow{color:#1768a2}
+.btn,button{background:#f6faff;color:#174a70;border-color:#afc7d9}
+.active,button:hover{background:#165679;color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline-color:#f1ac54}
+input,textarea{background:#fff;color:#203044;border-color:#b9c8d7}
+input[type=range]{accent-color:#165679}
+.hint,.rowstep,.workedgraphic{background:#f0f5fa;color:#203044}
+.rowstep{border-left-color:#2971a6}
+.good,.success{color:#14694a}.bad{color:#9e4326}
+.mathlabel{color:#456b86}.focus{color:#165679}
+a{color:#1768a2}
+.pill{background:#eaf1f8;color:#203044}
+svg{background:#fbfdff;border:1px solid #d7e1ea}
 </style></head><body><main>
 <div class="eyebrow">ChunkLab · Offline lesson prototype 0.5</div><h1>V02 · Coordinates and bases</h1><p class="muted">Keep the vector. Change the description. Discover, build a chunk, retrieve it, and compare related concepts.</p><p><a href="../V01/index.html">← Review V01: What is a vector?</a></p>
 <section class="panel"><div class="eyebrow">Explore one example</div><h2>One vector, several views</h2><div class="tabs" id="tabs"><button data-mode="geometric" class="active">Geometric</button><button data-mode="symbolic">Symbolic</button><button data-mode="numerical">Numerical</button><button data-mode="basis">Basis-vector</button><button data-mode="mapping">Mapping</button></div><div id="modeContent" aria-live="polite"></div><p class="muted">The blue vector always points to (3, 2) in the fixed reference axes. Change the description basis below; switch views to see the same example.</p></section>
