@@ -19,7 +19,7 @@ Terminology, calculation methods, and mathematical tests must be taught before t
 
 ## Review and approval workflow
 
-Use a development branch for each lesson or substantial revision. Only merge reviewed/accepted changes into `main`. Preserve working original lessons, their questions and interactions. Review the lesson in a browser, not just by reading code. One lesson per day is a tentative target, not a deadline.
+Use a development branch for each lesson or substantial revision. To make in-progress lessons accessible through the Windows desktop launcher, publish a clearly labeled **draft** copy of each new interactive lesson to `main` and add its link to the root `index.html` as soon as a runnable draft exists. Drafts on `main` are **not accepted**. On approval, update the start-page status and lesson metadata accordingly. Keep unreviewed edits to already accepted lessons on development branches until approved. Preserve working original lessons, their questions and interactions. Review each lesson in a browser, not just by reading code. One lesson per day is a tentative target, not a deadline.
 
 ## Student data
 
