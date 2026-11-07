@@ -1,0 +1,19 @@
+{
+  "id": "V11",
+  "title": "Composition of Linear Transformations",
+  "status": "draft",
+  "prerequisites": [
+    "V09",
+    "V10"
+  ],
+  "representations": [
+    "geometric",
+    "algebraic",
+    "columns",
+    "basis",
+    "mapping",
+    "matrix"
+  ],
+  "version": "2026-11-07",
+  "storage_key": "chunklab-V11-draft"
+}
