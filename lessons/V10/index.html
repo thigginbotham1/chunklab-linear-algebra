@@ -3,9 +3,32 @@
 <title>ChunkLab V10 — Matrix–Vector Multiplication</title>
 <style>
 :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#203044;background:#f3f6fa}*{box-sizing:border-box}body{margin:0}header{background:#102a43;color:white;padding:24px max(20px,calc((100vw - 1080px)/2))}header p{color:#c6d7e6}.wrap{max-width:1080px;margin:auto;padding:20px}.panel{background:white;border:1px solid #dbe3ed;border-radius:14px;padding:22px;margin:0 0 17px}h1{margin:8px 0;font-size:1.85rem}h2{margin:0 0 12px;font-size:1.25rem}h3{font-size:1.03rem}p{line-height:1.58}.muted,.note{color:#536d82}.note{font-size:.9rem}.tag{background:#e3f0ff;color:#16486d;border-radius:20px;padding:5px 10px;font-size:.83rem;font-weight:650;display:inline-block}.steps,.tabs,.controls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.steps span{background:#244d6b;color:white;border-radius:20px;padding:6px 10px;font-size:.85rem}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,1.04fr);gap:16px;align-items:start}.visual-side{position:sticky;top:12px}.visual-side svg{max-height:345px}.compact-controls{gap:7px}.compact-controls input[type=number]{width:65px}.compact-controls label{font-size:.83rem}.matrix{display:inline-grid;grid-template-columns:repeat(2,2.5em);gap:4px;padding:4px 10px;border-left:2px solid currentColor;border-right:2px solid currentColor;text-align:center;vertical-align:middle;font:1.07rem Georgia,serif}.matrix span{padding:1px}.exercise-visual{max-height:300px}.section-note{margin:8px 0}.lesson-actions{margin-top:10px}.diagram{background:#fbfdff;border:1px solid #d7e1ea;border-radius:12px;padding:9px}svg{width:100%;height:auto;display:block}.explain,.mini{background:#f0f5fa;border-radius:10px;padding:15px}.mini{margin:13px 0}.controls label{display:flex;flex-direction:column;gap:4px;font-size:.88rem;font-weight:600}.controls input[type=number]{width:75px;padding:7px;border:1px solid #b9c8d7;border-radius:7px;font:inherit}.controls input[type=range]{width:170px}.tabs{margin:15px 0}.tabs button,.btn{font:inherit;border:1px solid #adc2d3;background:#f6faff;color:#174a70;padding:9px 12px;border-radius:8px;cursor:pointer}.tabs button[aria-selected=true],.primary{background:#165679!important;color:white!important;border-color:#165679!important}.btn:focus-visible,.tabs button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f1ac54}.formula{font-family:Georgia,serif;font-size:1.12rem;line-height:1.9;overflow-wrap:anywhere}.legend{display:flex;gap:13px;flex-wrap:wrap;font-size:.85rem}.dot{width:11px;height:11px;display:inline-block;margin-right:4px;border-radius:2px}.question{border-top:1px solid #dce5ef;padding-top:13px;margin-top:15px}.result{min-height:23px;font-weight:600}.correct{color:#14694a}.wrong{color:#a34422}.choice{display:block;margin:6px 0}.hidden{display:none}textarea{width:100%;min-height:70px;font:inherit;border:1px solid #b9c8d7;border-radius:7px;padding:10px}.stack{display:grid;gap:9px}output{font-variant-numeric:tabular-nums}a{color:#1768a2}footer{color:#65778a;text-align:center;padding:20px}@media(max-width:750px){.grid{grid-template-columns:1fr}.visual-side{position:static}.wrap{padding:11px}.panel{padding:16px}}
-.stage-controls{margin:9px 0 12px;gap:6px}.stage-controls .btn{font-size:.88rem;padding:8px 10px}.stage-controls .btn[aria-pressed=true]{background:#165679;color:white;border-color:#165679}#outputLegend[hidden]{display:none}</style></head>
+.stage-controls{margin:9px 0 12px;gap:6px}.stage-controls .btn{font-size:.88rem;padding:8px 10px}.stage-controls .btn[aria-pressed=true]{background:#165679;color:white;border-color:#165679}#outputLegend[hidden]{display:none}
+/* Lesson page navigation — layout revision */
+.chunk-pages-nav{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 10px;background:#e9f0f7;border:1px solid #d2dfeb;border-radius:10px;margin:6px 0 9px;position:sticky;top:0;z-index:15}
+.chunk-pages-nav button{font:inherit;border:1px solid #9ab5c8;border-radius:7px;background:white;color:#194a69;padding:5px 9px;cursor:pointer}
+.chunk-pages-nav button:disabled{opacity:.4;cursor:not-allowed}.chunk-pages-nav .active{background:#165679;color:white}
+.chunk-page-dots{display:flex;gap:4px;flex-wrap:wrap}.chunk-page-status{font-size:.82rem;font-weight:700}
+section[data-chunk-page]{display:none!important}
+section[data-chunk-page].chunk-page-current{display:block!important}
+body{font-size:clamp(13px,1.04vw,15px)}header{padding-top:9px!important;padding-bottom:9px!important}header h1{font-size:1.35rem!important;margin:3px 0!important}header p{font-size:.82rem!important;margin:4px 0!important}
+main,.wrap,.container{padding-top:8px!important;padding-bottom:6px!important}
+section[data-chunk-page]{padding-top:10px!important;padding-bottom:10px!important;margin-top:0!important;margin-bottom:0!important}
+section[data-chunk-page] h2{font-size:1.12rem!important;margin:3px 0 7px!important}section[data-chunk-page] p{line-height:1.32!important;margin-top:6px!important;margin-bottom:7px!important}
+section[data-chunk-page] svg{max-height:min(38vh,295px)!important;width:100%;height:auto}
+section[data-chunk-page] .grid,section[data-chunk-page] .viz{column-gap:12px!important}
+section[data-chunk-page] .controls,section[data-chunk-page] .tabs{margin-top:6px!important;margin-bottom:6px!important}
+section[data-chunk-page] .mini,section[data-chunk-page] .explain{padding:9px!important;margin-top:6px!important;margin-bottom:6px!important}
+.chunk-local-controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:7px;margin:5px 0;background:#eef5fb;border:1px solid #d1e1ef;border-radius:9px}
+.chunk-local-controls label{font-size:.82rem;display:inline-flex;align-items:center;gap:4px}
+.chunk-local-controls input[type=number]{width:60px;min-width:0;padding:4px;border:1px solid #b8cadb;border-radius:5px}
+.chunk-local-controls select{max-width:155px;padding:4px}.chunk-local-controls button{font:inherit;font-size:.82rem;border:1px solid #b3c7d6;border-radius:6px;background:white;color:#174969;padding:5px;cursor:pointer}
+.chunk-local-controls button.active{background:#165679;color:white}
+.chunk-page-screen-note{display:none}
+@media(max-width:760px){.chunk-pages-nav{position:static}.chunk-local-controls{flex-direction:row}section[data-chunk-page] svg{max-height:260px!important}}
+</style></head>
 <body><header><div class="tag">Linear Algebra · Lesson V10 · Accepted</div><h1>Matrix–vector multiplication: columns become movement</h1><p>Experience the transformation, discover the column rule, connect six views, and retrieve the mathematical chunk.</p><div class="steps"><span>Experience</span><span>Predict</span><span>Explore</span><span>Explain</span><span>Construct</span><span>Retrieve</span><span>Connect</span></div></header>
-<main class="wrap"><section class="panel"><h2>1 · Experience first: what does a matrix do to a vector?</h2>
+<main class="wrap"><nav class="chunk-pages-nav" aria-label="Lesson pages"><button type="button" id="chunkPrev">← Previous</button><span class="chunk-page-status" id="chunkStatus"></span><div class="chunk-page-dots" id="chunkDots"></div><button type="button" id="chunkNext">Next →</button></nav><section class="panel"><h2>1 · Experience first: what does a matrix do to a vector?</h2>
 <p><strong>Connection to V09:</strong> A matrix still holds two column vectors; its meaning has not changed. <strong>New in V10:</strong> we use a separate input vector v=(x,y) as instructions for combining those columns. The first input number scales the first column; the second scales the second column. Their sum is a new vector, the output Av.</p>
 <div class="grid"><div>
 <div class="controls compact-controls"><label>Transformation <select id="preset"><option value="skew">Skew/stretch</option><option value="identity">Identity</option><option value="rotate">Quarter turn</option><option value="collapse">Collapse to line</option><option value="custom">Custom</option></select></label><button class="btn" id="reset">Reset</button><button class="btn" id="swap">Swap columns</button></div>
@@ -19,7 +42,7 @@
 </div><div class="diagram visual-side"><strong>Build the output from the input and columns</strong><div class="controls stage-controls" role="group" aria-label="Output construction stages"><button class="btn" id="stageColumns">1 · Identify</button><button class="btn" id="stageScale">2 · Scale</button><button class="btn" id="stageSum">3 · Add</button></div><svg id="plot" viewBox="0 0 470 400" role="img" aria-label="Input vector and transformed output on one coordinate grid"></svg>
 <div class="legend"><span><i class="dot" style="background:#1479b9"></i>Input v</span><span><i class="dot" style="background:#d07b27"></i>Column c₁</span><span><i class="dot" style="background:#2e9a73"></i>Column c₂</span><span id="outputLegend" hidden><i class="dot" style="background:#8545c5"></i>Output Av</span></div>
 <p class="note section-note">Orange and green are matrix columns; blue is the separate input. The purple output is revealed at step 3 (Add). Vectors outside the graph are clipped.</p></div></div></section>
-<section class="panel"><h2>2 · One operation, six representations</h2>
+<section class="panel"><div class="chunk-local-controls" data-chunk-dock="10" hidden aria-label="Controls for this lesson page"></div><h2>2 · One operation, six representations</h2>
 <p>See the same multiplication as geometry, arithmetic, column combinations, basis images, a mapping, or matrix notation. The small graph on the right uses your current example from Section 1.</p>
 <div class="grid"><div><div class="tabs" role="tablist" aria-label="Representation"><button data-mode="geometric" role="tab" aria-selected="true">Geometric</button><button data-mode="algebraic" role="tab" aria-selected="false">Algebraic</button><button data-mode="columns" role="tab" aria-selected="false">Columns</button><button data-mode="basis" role="tab" aria-selected="false">Basis vectors</button><button data-mode="mapping" role="tab" aria-selected="false">Mapping</button><button data-mode="matrix" role="tab" aria-selected="false">Matrix notation</button></div>
 <div class="explain"><h3 id="viewTitle"></h3><div id="viewText"></div><div class="mini"><strong>Reflect on this view</strong><p id="reflection"></p><button class="btn" id="reason">Reveal possible reasoning</button><p id="reasonText" hidden></p></div></div></div>
@@ -74,4 +97,53 @@ $('recallHint').onclick=()=>$('recallHintText').hidden=!$('recallHintText').hidd
 $('save').onclick=()=>{let data={};for(let id of ['name','meaning','example','connect'])data[id]=$(id).value;try{localStorage.setItem('chunklab-V10',JSON.stringify(data));$('saveFeedback').textContent='Saved locally.';}catch{$('saveFeedback').textContent='Browser storage unavailable; copy your notes.';}};
 try{let d=JSON.parse(localStorage.getItem('chunklab-V10')||'{}');for(let id of ['name','meaning','example','connect'])$(id).value=d[id]||'';}catch{}
 ['tx','ty'].forEach(id=>$(id).oninput=renderTargetGraph);renderTargetGraph();preset('skew');
+</script>
+<script>
+/* V10 page navigation and page-local controls. Existing lesson logic and storage keys preserved. */
+(function(){
+'use strict';
+const pages=Array.from(document.querySelectorAll('main section, .wrap section, .container section')).filter(el=>el.querySelector('h2')&&el.closest('main, .wrap, .container'));
+// Exclude subsections if present; each top-level section is one lesson page.
+const sections=pages.filter(el=>!pages.some(parent=>parent!==el&&parent.contains(el)));
+if(!sections.length)return;
+sections.forEach((el,i)=>{el.dataset.chunkPage=String(i+1);el.classList.toggle('chunk-page-current',i===0)});
+const prev=document.getElementById('chunkPrev'),next=document.getElementById('chunkNext'),status=document.getElementById('chunkStatus'),dots=document.getElementById('chunkDots');
+let active=0;const buttons=sections.map((section,i)=>{const b=document.createElement('button');b.type='button';b.textContent=String(i+1);b.title=section.querySelector('h2').textContent.trim();b.setAttribute('aria-label','Page '+(i+1)+': '+b.title);b.addEventListener('click',()=>show(i));dots.appendChild(b);return b});
+function notify(target){target.dispatchEvent(new Event('input',{bubbles:true}));target.dispatchEvent(new Event('change',{bubbles:true}))}
+const groups={"2":["preset","a","b","c","d","x","y"]};
+function makeMirror(dock,ids){
+ dock.hidden=false;dock.innerHTML='';
+ const heading=document.createElement('strong');heading.textContent='Explore on this page: ';dock.appendChild(heading);
+ ids.forEach(id=>{let src=document.getElementById(id);if(!src)return;const label=document.createElement('label');label.textContent=({ux:'u x',uy:'u y',vx:'v x',vy:'v y',preset:'Example'})[id]||id;let cloned=src.cloneNode(true);cloned.removeAttribute('id');cloned.removeAttribute('name');cloned.value=src.value;cloned.setAttribute('aria-label','This page: '+label.textContent);
+ cloned.addEventListener('input',()=>{src.value=cloned.value;notify(src);synchronize()});
+ cloned.addEventListener('change',()=>{src.value=cloned.value;notify(src);synchronize()});
+ label.appendChild(cloned);dock.appendChild(label)});
+}
+function synchronize(){document.querySelectorAll('.chunk-local-controls [data-source-id]').forEach(el=>{const src=document.getElementById(el.dataset.sourceId);if(src&&el.value!==src.value)el.value=src.value})}
+
+document.querySelectorAll('.chunk-local-controls').forEach(dock=>{
+ const index=sections.indexOf(dock.closest('section'))+1;
+ if(10===8){}
+ else if(groups[index]){makeMirror(dock,groups[index]);for(const label of dock.querySelectorAll('label')){const el=label.querySelector('input,select');if(el){const srcId=groups[index].find(id=>label.textContent.trim().startsWith(({ux:'u x',uy:'u y',vx:'v x',vy:'v y',preset:'Example'})[id]||id));if(srcId)el.dataset.sourceId=srcId}}}
+ else dock.remove();
+});
+function fit(){
+ const el=sections[active];if(!el)return;
+ el.style.zoom='1';
+ const rect=el.getBoundingClientRect(),bottomRoom=window.innerHeight-rect.top-10;
+ if(bottomRoom>250&&el.scrollHeight>bottomRoom){el.style.zoom=String(Math.max(.78,Math.min(1,bottomRoom/el.scrollHeight)))}
+}
+function show(i){
+ active=Math.max(0,Math.min(sections.length-1,i));
+ sections.forEach((s,j)=>{s.classList.toggle('chunk-page-current',j===active);s.hidden=j!==active});
+ buttons.forEach((b,j)=>{b.classList.toggle('active',j===active);b.setAttribute('aria-current',j===active?'page':'false')});
+ status.textContent='Page '+(active+1)+' of '+sections.length;prev.disabled=active===0;next.disabled=active===sections.length-1;
+ 
+ synchronize();window.scrollTo(0,0);requestAnimationFrame(fit);
+}
+prev.addEventListener('click',()=>show(active-1));next.addEventListener('click',()=>show(active+1));
+window.addEventListener('resize',()=>requestAnimationFrame(fit));
+document.querySelectorAll('main button,main input,main select,main details,main textarea').forEach(el=>el.addEventListener('click',()=>requestAnimationFrame(fit)));
+show(0);
+})();
 </script></body></html>
