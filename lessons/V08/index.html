@@ -14,11 +14,34 @@ svg{width:100%;height:auto;border:1px solid #e1e9f0;border-radius:10px;backgroun
 output{font-variant-numeric:tabular-nums}.answer{background:#eef6fc;padding:14px;border-left:4px solid #2971a6;border-radius:6px;margin-top:12px}
 .question{background:#fcfaf4;border-left:4px solid #d2a451;padding:12px;margin:13px 0}.small{font-size:.89rem}
 .hidden{display:none!important}fieldset{border:1px solid #d5e0eb;border-radius:9px;padding:12px}legend{font-weight:700}.challenge button{margin:4px}.result{min-height:24px;font-weight:600}
+
+/* Lesson page navigation — layout revision */
+.chunk-pages-nav{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 10px;background:#e9f0f7;border:1px solid #d2dfeb;border-radius:10px;margin:6px 0 9px;position:sticky;top:0;z-index:15}
+.chunk-pages-nav button{font:inherit;border:1px solid #9ab5c8;border-radius:7px;background:white;color:#194a69;padding:5px 9px;cursor:pointer}
+.chunk-pages-nav button:disabled{opacity:.4;cursor:not-allowed}.chunk-pages-nav .active{background:#165679;color:white}
+.chunk-page-dots{display:flex;gap:4px;flex-wrap:wrap}.chunk-page-status{font-size:.82rem;font-weight:700}
+section[data-chunk-page]{display:none!important}
+section[data-chunk-page].chunk-page-current{display:block!important}
+body{font-size:clamp(13px,1.04vw,15px)}header{padding-top:9px!important;padding-bottom:9px!important}header h1{font-size:1.35rem!important;margin:3px 0!important}header p{font-size:.82rem!important;margin:4px 0!important}
+main,.wrap,.container{padding-top:8px!important;padding-bottom:6px!important}
+section[data-chunk-page]{padding-top:10px!important;padding-bottom:10px!important;margin-top:0!important;margin-bottom:0!important}
+section[data-chunk-page] h2{font-size:1.12rem!important;margin:3px 0 7px!important}section[data-chunk-page] p{line-height:1.32!important;margin-top:6px!important;margin-bottom:7px!important}
+section[data-chunk-page] svg{max-height:min(38vh,295px)!important;width:100%;height:auto}
+section[data-chunk-page] .grid,section[data-chunk-page] .viz{column-gap:12px!important}
+section[data-chunk-page] .controls,section[data-chunk-page] .tabs{margin-top:6px!important;margin-bottom:6px!important}
+section[data-chunk-page] .mini,section[data-chunk-page] .explain{padding:9px!important;margin-top:6px!important;margin-bottom:6px!important}
+.chunk-local-controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:7px;margin:5px 0;background:#eef5fb;border:1px solid #d1e1ef;border-radius:9px}
+.chunk-local-controls label{font-size:.82rem;display:inline-flex;align-items:center;gap:4px}
+.chunk-local-controls input[type=number]{width:60px;min-width:0;padding:4px;border:1px solid #b8cadb;border-radius:5px}
+.chunk-local-controls select{max-width:155px;padding:4px}.chunk-local-controls button{font:inherit;font-size:.82rem;border:1px solid #b3c7d6;border-radius:6px;background:white;color:#174969;padding:5px;cursor:pointer}
+.chunk-local-controls button.active{background:#165679;color:white}
+.chunk-page-screen-note{display:none}
+@media(max-width:760px){.chunk-pages-nav{position:static}.chunk-local-controls{flex-direction:row}section[data-chunk-page] svg{max-height:260px!important}}
 </style></head><body>
 <header><span class="tag">ChunkLab · Linear Algebra · V08</span><h1>Linear Independence: Does Every Vector Add Something New?</h1>
 <p>Experience first → discover redundancy → explain through five views → test mathematically → retrieve the chunk</p></header>
 <main class="wrap">
-<section class="panel"><h2>1 · Experience it first</h2>
+<nav class="chunk-pages-nav" aria-label="Lesson pages"><button type="button" id="chunkPrev">← Previous</button><span class="chunk-page-status" id="chunkStatus"></span><div class="chunk-page-dots" id="chunkDots"></div><button type="button" id="chunkNext">Next →</button></nav><section class="panel"><h2>1 · Experience it first</h2>
 <p>Imagine that each arrow is a movement you may repeat, reverse, and scale. If you remove one arrow, do you lose any destinations?</p>
 <div class="flex" id="presets">
 <button data-preset="different" class="active">Two different directions</button><button data-preset="parallel">Two along a line</button><button data-preset="three">Three arrows in a plane</button><button data-preset="zero">Include a zero arrow</button>
@@ -33,12 +56,12 @@ output{font-variant-numeric:tabular-nums}.answer{background:#eef6fc;padding:14px
 <div class="question"><strong>Think before checking:</strong> Is the removed arrow something you could already build using the remaining arrows?</div>
 <button id="explain" class="primary">Reveal what happened</button><div id="explanation" class="answer hidden"></div>
 </div></div></section>
-<section class="panel"><h2>2 · Make a zero movement without doing nothing</h2><p>Can you combine arrows using coefficients <em>not all zero</em> and still arrive at the starting point? The sliders represent coefficients in a·u + b·v + c·w.</p>
+<section class="panel"><div class="chunk-local-controls" data-chunk-dock="8" hidden aria-label="Controls for this lesson page"></div><h2>2 · Make a zero movement without doing nothing</h2><p>Can you combine arrows using coefficients <em>not all zero</em> and still arrive at the starting point? The sliders represent coefficients in a·u + b·v + c·w.</p>
 <div id="sliders" class="flex"></div>
 <div class="badge"><strong>Result:</strong> <output id="zeroSum"></output> <span id="zeroHint"></span></div>
 <div class="flex"><button id="findZero">Show one nontrivial zero combination</button><button id="clearCoeffs">Set all coefficients to zero</button></div>
 <div class="answer hidden" id="zeroProof"></div></section>
-<section class="panel" id="rankLesson"><h2>3 · Count the independent directions (introducing rank)</h2>
+<section class="panel" id="rankLesson"><div class="chunk-local-controls" data-chunk-dock="8" hidden aria-label="Controls for this lesson page"></div><h2>3 · Count the independent directions (introducing rank)</h2>
 <p>First, ignore the mathematical name. How many genuinely different directions do your arrows provide? A zero arrow provides none. A nonzero arrow provides one. A second arrow adds another only when it does not lie on the same line. In a flat plane there can be at most two.</p>
 <div class="flex"><button id="predictRank">Show the direction count for my arrows</button><button id="rankSteps">Show how to calculate it</button></div>
 <div id="rankDiscovery" class="answer hidden" aria-live="polite"></div>
@@ -49,12 +72,12 @@ output{font-variant-numeric:tabular-nums}.answer{background:#eef6fc;padding:14px
 <div class="answer" id="rankView" aria-live="polite"></div>
 <div class="question"><strong>Reflect:</strong> <span id="rankQuestion"></span><div><button id="rankReflect">Reveal reasoning</button><div id="rankReason" class="small hidden"></div></div></div>
 </section>
-<section class="panel"><h2>4 · One idea, five perspectives</h2>
+<section class="panel"><div class="chunk-local-controls" data-chunk-dock="8" hidden aria-label="Controls for this lesson page"></div><h2>4 · One idea, five perspectives</h2>
 <p>The same relationship can be expressed in several ways. Switch views without changing the underlying arrows.</p>
 <div class="tabs" role="tablist" aria-label="Representations" id="tabs">
 <button role="tab" data-tab="geometric" aria-selected="true">Geometric</button><button role="tab" data-tab="algebraic" aria-selected="false">Algebraic</button><button role="tab" data-tab="basis" aria-selected="false">Basis vectors</button><button role="tab" data-tab="mapping" aria-selected="false">Mapping</button><button role="tab" data-tab="everyday" aria-selected="false">Everyday language</button></div>
 <div id="viewText" class="answer" aria-live="polite"></div><div class="question"><strong>Reflection, not a test:</strong> <span id="reflection"></span><div><button id="revealReflection">Reveal reasoning</button><div id="reflectionText" class="hidden small" style="margin-top:8px"></div></div></div></section>
-<section class="panel"><h2>5 · Discover the mathematical test</h2>
+<section class="panel"><div class="chunk-local-controls" data-chunk-dock="8" hidden aria-label="Controls for this lesson page"></div><h2>5 · Discover the mathematical test</h2>
 <p>A set of vectors is <strong>linearly independent</strong> if the only way to make the zero vector is to use all-zero coefficients. It is <strong>dependent</strong> if there is at least one other solution.</p>
 <div class="badge"><strong>General test:</strong> a₁v₁ + a₂v₂ + ··· + aₙvₙ = 0. Are there coefficients <em>not all zero</em> that satisfy this equation?</div>
 <div id="calculation" class="answer"></div>
@@ -161,5 +184,61 @@ $('nextChallenge').onclick=()=>{ci=(ci+1)%challenges.length;challenge()};
 $('revealChallenge').onclick=()=>{$('challengeWhy').textContent=challenges[ci].why;$('challengeWhy').classList.remove('hidden')};
 $('revealFinal').onclick=()=>$('finalAnswer').classList.toggle('hidden');
 update();challenge();
+})();
+</script>
+<script>
+/* V08 page navigation and page-local controls. Existing lesson logic and storage keys preserved. */
+(function(){
+'use strict';
+const pages=Array.from(document.querySelectorAll('main section, .wrap section, .container section')).filter(el=>el.querySelector('h2')&&el.closest('main, .wrap, .container'));
+// Exclude subsections if present; each top-level section is one lesson page.
+const sections=pages.filter(el=>!pages.some(parent=>parent!==el&&parent.contains(el)));
+if(!sections.length)return;
+sections.forEach((el,i)=>{el.dataset.chunkPage=String(i+1);el.classList.toggle('chunk-page-current',i===0)});
+const prev=document.getElementById('chunkPrev'),next=document.getElementById('chunkNext'),status=document.getElementById('chunkStatus'),dots=document.getElementById('chunkDots');
+let active=0;const buttons=sections.map((section,i)=>{const b=document.createElement('button');b.type='button';b.textContent=String(i+1);b.title=section.querySelector('h2').textContent.trim();b.setAttribute('aria-label','Page '+(i+1)+': '+b.title);b.addEventListener('click',()=>show(i));dots.appendChild(b);return b});
+function notify(target){target.dispatchEvent(new Event('input',{bubbles:true}));target.dispatchEvent(new Event('change',{bubbles:true}))}
+const groups={};
+function makeMirror(dock,ids){
+ dock.hidden=false;dock.innerHTML='';
+ const heading=document.createElement('strong');heading.textContent='Explore on this page: ';dock.appendChild(heading);
+ ids.forEach(id=>{let src=document.getElementById(id);if(!src)return;const label=document.createElement('label');label.textContent=({ux:'u x',uy:'u y',vx:'v x',vy:'v y',preset:'Example'})[id]||id;let cloned=src.cloneNode(true);cloned.removeAttribute('id');cloned.removeAttribute('name');cloned.value=src.value;cloned.setAttribute('aria-label','This page: '+label.textContent);
+ cloned.addEventListener('input',()=>{src.value=cloned.value;notify(src);synchronize()});
+ cloned.addEventListener('change',()=>{src.value=cloned.value;notify(src);synchronize()});
+ label.appendChild(cloned);dock.appendChild(label)});
+}
+function synchronize(){document.querySelectorAll('.chunk-local-controls [data-source-id]').forEach(el=>{const src=document.getElementById(el.dataset.sourceId);if(src&&el.value!==src.value)el.value=src.value})}
+
+function buildV08(dock){
+ dock.hidden=false;dock.innerHTML='<strong>Choose or edit vectors on this page:</strong>';
+ const orig=document.getElementById('presets');
+ if(orig){for(const button of orig.querySelectorAll('button[data-preset]')){const b=document.createElement('button');b.type='button';b.textContent=button.textContent;b.onclick=()=>{button.click();buildV08(dock)};dock.appendChild(b)}}
+ const originals=document.querySelectorAll('#vectorControls input[type=number]');
+ for(const input of originals){let label=document.createElement('label');label.textContent=input.getAttribute('aria-label')||'Vector';const clone=document.createElement('input');clone.type='number';clone.step=input.step;clone.min=input.min;clone.max=input.max;clone.value=input.value;clone.onchange=()=>{input.value=clone.value;notify(input);buildV08(dock)};label.appendChild(clone);dock.appendChild(label)}
+}
+document.querySelectorAll('.chunk-local-controls').forEach(dock=>{
+ const index=sections.indexOf(dock.closest('section'))+1;
+ if(8===8){buildV08(dock)}
+ else if(groups[index]){makeMirror(dock,groups[index]);for(const label of dock.querySelectorAll('label')){const el=label.querySelector('input,select');if(el){const srcId=groups[index].find(id=>label.textContent.trim().startsWith(({ux:'u x',uy:'u y',vx:'v x',vy:'v y',preset:'Example'})[id]||id));if(srcId)el.dataset.sourceId=srcId}}}
+ else dock.remove();
+});
+function fit(){
+ const el=sections[active];if(!el)return;
+ el.style.zoom='1';
+ const rect=el.getBoundingClientRect(),bottomRoom=window.innerHeight-rect.top-10;
+ if(bottomRoom>250&&el.scrollHeight>bottomRoom){el.style.zoom=String(Math.max(.78,Math.min(1,bottomRoom/el.scrollHeight)))}
+}
+function show(i){
+ active=Math.max(0,Math.min(sections.length-1,i));
+ sections.forEach((s,j)=>{s.classList.toggle('chunk-page-current',j===active);s.hidden=j!==active});
+ buttons.forEach((b,j)=>{b.classList.toggle('active',j===active);b.setAttribute('aria-current',j===active?'page':'false')});
+ status.textContent='Page '+(active+1)+' of '+sections.length;prev.disabled=active===0;next.disabled=active===sections.length-1;
+ if(active>0&&active<5){const dock=sections[active].querySelector('.chunk-local-controls');if(dock)buildV08(dock)}
+ synchronize();window.scrollTo(0,0);requestAnimationFrame(fit);
+}
+prev.addEventListener('click',()=>show(active-1));next.addEventListener('click',()=>show(active+1));
+window.addEventListener('resize',()=>requestAnimationFrame(fit));
+document.querySelectorAll('main button,main input,main select,main details,main textarea').forEach(el=>el.addEventListener('click',()=>requestAnimationFrame(fit)));
+show(0);
 })();
 </script></body></html>
