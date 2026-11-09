@@ -20,7 +20,30 @@ input[type=range]{accent-color:#165679}
 a{color:#1768a2}
 .pill{background:#eaf1f8;color:#203044}
 svg{background:#0b1a2d;border:1px solid #d7e1ea}
-</style></head><body><main><div class="eyebrow">ChunkLab · Offline prototype 0.6 · V03</div><h1>V03 · The zero vector</h1><p class="muted">Explore, discover, construct, retrieve, compare, and apply one new mathematical chunk.</p><p><a href="../V02/index.html">← V02 · Coordinates and bases</a> · <a href="../V01/index.html">V01 · Understanding vectors</a></p><section class="panel"><div class="eyebrow">Experience · several representations</div><h2>One object, five views</h2><div class="tabs" id="tabs"><button class="active" data-mode="geometric">Geometric</button><button data-mode="symbolic">Symbolic</button><button data-mode="numerical">Numerical</button><button data-mode="basis">Basis-vector</button><button data-mode="mapping">Mapping</button></div><div id="modeContent" aria-live="polite"></div><p class="muted">The zero vector stays the same. Only the way we describe it changes.</p></section>
+
+/* Lesson page navigation — layout revision */
+.chunk-pages-nav{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 10px;background:#e9f0f7;border:1px solid #d2dfeb;border-radius:10px;margin:6px 0 9px;position:sticky;top:0;z-index:15}
+.chunk-pages-nav button{font:inherit;border:1px solid #9ab5c8;border-radius:7px;background:white;color:#194a69;padding:5px 9px;cursor:pointer}
+.chunk-pages-nav button:disabled{opacity:.4;cursor:not-allowed}.chunk-pages-nav .active{background:#165679;color:white}
+.chunk-page-dots{display:flex;gap:4px;flex-wrap:wrap}.chunk-page-status{font-size:.82rem;font-weight:700}
+section[data-chunk-page]{display:none!important}
+section[data-chunk-page].chunk-page-current{display:block!important}
+body{font-size:clamp(13px,1.04vw,15px)}header{padding-top:9px!important;padding-bottom:9px!important}header h1{font-size:1.35rem!important;margin:3px 0!important}header p{font-size:.82rem!important;margin:4px 0!important}
+main,.wrap,.container{padding-top:8px!important;padding-bottom:6px!important}
+section[data-chunk-page]{padding-top:10px!important;padding-bottom:10px!important;margin-top:0!important;margin-bottom:0!important}
+section[data-chunk-page] h2{font-size:1.12rem!important;margin:3px 0 7px!important}section[data-chunk-page] p{line-height:1.32!important;margin-top:6px!important;margin-bottom:7px!important}
+section[data-chunk-page] svg{max-height:min(38vh,295px)!important;width:100%;height:auto}
+section[data-chunk-page] .grid,section[data-chunk-page] .viz{column-gap:12px!important}
+section[data-chunk-page] .controls,section[data-chunk-page] .tabs{margin-top:6px!important;margin-bottom:6px!important}
+section[data-chunk-page] .mini,section[data-chunk-page] .explain{padding:9px!important;margin-top:6px!important;margin-bottom:6px!important}
+.chunk-local-controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:7px;margin:5px 0;background:#eef5fb;border:1px solid #d1e1ef;border-radius:9px}
+.chunk-local-controls label{font-size:.82rem;display:inline-flex;align-items:center;gap:4px}
+.chunk-local-controls input[type=number]{width:60px;min-width:0;padding:4px;border:1px solid #b8cadb;border-radius:5px}
+.chunk-local-controls select{max-width:155px;padding:4px}.chunk-local-controls button{font:inherit;font-size:.82rem;border:1px solid #b3c7d6;border-radius:6px;background:white;color:#174969;padding:5px;cursor:pointer}
+.chunk-local-controls button.active{background:#165679;color:white}
+.chunk-page-screen-note{display:none}
+@media(max-width:760px){.chunk-pages-nav{position:static}.chunk-local-controls{flex-direction:row}section[data-chunk-page] svg{max-height:260px!important}}
+</style></head><body><main><div class="eyebrow">ChunkLab · Offline prototype 0.6 · V03</div><h1>V03 · The zero vector</h1><p class="muted">Explore, discover, construct, retrieve, compare, and apply one new mathematical chunk.</p><p><a href="../V02/index.html">← V02 · Coordinates and bases</a> · <a href="../V01/index.html">V01 · Understanding vectors</a></p><nav class="chunk-pages-nav" aria-label="Lesson pages"><button type="button" id="chunkPrev">← Previous</button><span class="chunk-page-status" id="chunkStatus"></span><div class="chunk-page-dots" id="chunkDots"></div><button type="button" id="chunkNext">Next →</button></nav><section class="panel"><div class="eyebrow">Experience · several representations</div><h2>One object, five views</h2><div class="tabs" id="tabs"><button class="active" data-mode="geometric">Geometric</button><button data-mode="symbolic">Symbolic</button><button data-mode="numerical">Numerical</button><button data-mode="basis">Basis-vector</button><button data-mode="mapping">Mapping</button></div><div id="modeContent" aria-live="polite"></div><p class="muted">The zero vector stays the same. Only the way we describe it changes.</p></section>
 <section class="panel"><div class="eyebrow">Discover</div><h2>What does adding the zero vector do?</h2><p>Move the vector with the sliders. The pale outline marks the original vector; the blue arrow is the result after adding the zero vector.</p><div class="grid"><label>x coordinate <output id="xout">3</output><input id="vx" type="range" min="-4" max="4" step="1" value="3"></label><label>y coordinate <output id="yout">2</output><input id="vy" type="range" min="-4" max="4" step="1" value="2"></label></div><div id="sumGraph"></div><p id="sumText" class="hint"></p><h3>Predict the rule</h3><div id="discover"><button class="option" data-right="false">The vector becomes the origin point.</button><button class="option" data-right="true">Adding the zero vector leaves every vector unchanged.</button><button class="option" data-right="false">The vector loses its direction but keeps its length.</button></div><p id="discoverF" aria-live="polite"></p></section>
 <section class="panel"><div class="eyebrow">Explain</div><h2>The additive identity</h2><p>The zero vector <strong>0 (zero vector)</strong> satisfies <strong>v + 0 (zero vector) = v</strong> for every vector v. Its coordinates are all zero in <em>every</em> basis. It has magnitude zero in Euclidean geometry and no unique direction.</p><p><strong>Distinction:</strong> an origin is a point (a location); a zero vector is a vector (the additive identity). In a coordinate picture their marks coincide, but they are different mathematical roles. The scalar 0 and zero vector are also not the same type of object.</p></section>
 <section class="panel"><div class="eyebrow">Construct · a reusable chunk</div><h2>Name the idea</h2><div class="grid"><label>Memorable label<input id="name" placeholder="e.g., The do-nothing addition"></label><label>Your own example<input id="example" placeholder="e.g., (−2,4)+(0,0)=(−2,4)"></label></div><label>Meaning<textarea id="meaning" placeholder="What property defines the zero vector?"></textarea></label><label>Recognition cue<textarea id="cue" placeholder="When would this chunk come to mind in a new problem?"></textarea></label><button id="save">Save notes on this device</button><p id="saveF" class="muted" aria-live="polite"></p></section>
@@ -29,4 +52,53 @@ svg{background:#0b1a2d;border:1px solid #d7e1ea}
 <section class="panel"><div class="eyebrow">Apply</div><h2>Use the new chunk independently</h2><p>In basis B = {(2,0), (1,3)}, what are the coordinates of the zero vector?</p><div id="q1"><button class="option" data-right="true">(0,0)</button><button class="option" data-right="false">(2,3)</button><button class="option" data-right="false">(−1,1)</button></div><p id="q1F"></p><p>Which expression is true for <em>every</em> vector v?</p><div id="q2"><button class="option" data-right="false">0 (zero vector) + v = 0 (zero vector)</button><button class="option" data-right="true">0 (zero vector) + v = v</button><button class="option" data-right="false">0 (zero vector) + v = −v</button></div><p id="q2F"></p><p><a href="../Review01/index.html">Continue to cumulative schema-transfer assessment →</a></p></section><script>
 'use strict';const $=id=>document.getElementById(id);let mode='geometric';const fmt=n=>n<0?'−'+(-n):String(n);function picture(){let x=+$('vx').value,y=+$('vy').value,S=30,X=170,Y=160;let grid='';for(let i=-5;i<=5;i++){grid+=`<line x1="${X+i*S}" y1="10" x2="${X+i*S}" y2="310" stroke="#2c4058"/><line x1="20" y1="${Y+i*S}" x2="320" y2="${Y+i*S}" stroke="#2c4058"/>`;}let ox=X+x*S,oy=Y-y*S;return `<svg viewBox="0 0 340 325" role="img" aria-label="Coordinate axes with vector (${x},${y}), result after adding zero vector unchanged"><defs><marker id="tip" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#76d4ff"/></marker></defs>${grid}<line x1="20" y1="${Y}" x2="320" y2="${Y}" stroke="#dbe7f4"/><line x1="${X}" y1="10" x2="${X}" y2="310" stroke="#dbe7f4"/><line x1="${X}" y1="${Y}" x2="${ox}" y2="${oy}" stroke="#aec6da" stroke-width="7" opacity=".4"/><line x1="${X}" y1="${Y}" x2="${ox}" y2="${oy}" stroke="#76d4ff" stroke-width="3" marker-end="url(#tip)"/><circle cx="${X}" cy="${Y}" r="4" fill="#ffcd79"/><circle cx="${ox}" cy="${oy}" r="3" fill="#76d4ff"/><text x="${Math.min(ox+8,270)}" y="${Math.max(oy-10,15)}" fill="#76d4ff">v + 0 (zero vector)</text></svg>`;}function render(){let x=+$('vx').value,y=+$('vy').value;let g=picture();$('xout').textContent=x;$('yout').textContent=y;$('sumGraph').innerHTML=g;$('sumText').textContent=`(${x}, ${y}) + (0, 0) = (${x}, ${y}).`;let views={geometric:g+'<p>The origin is the amber point. The zero displacement has no visible length.</p>',symbolic:'<div class="math" style="padding:18px">v + 0 (zero vector) = v &nbsp;&nbsp; and &nbsp;&nbsp; 0 (zero vector) + v = v</div>',numerical:`<div class="math" style="padding:18px">(${x}, ${y}) + (0, 0) = (${x}, ${y})</div>`,basis:'<div class="math" style="padding:18px">0 (zero vector) = 0b₁ + 0b₂</div><p>In every basis, the zero vector has zero coefficients.</p>',mapping:'<div class="math" style="padding:18px">Add 0 (zero vector) : v ↦ v</div><p>This operation is an identity mapping: every input vector is unchanged.</p>'};$('modeContent').innerHTML=views[mode];document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===mode));}document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;render();});['vx','vy'].forEach(id=>$(id).oninput=render);
 function wire(group,out,yes,no){document.querySelectorAll('#'+group+' button').forEach(b=>b.onclick=()=>{let ok=b.dataset.right==='true';$(out).textContent=ok?yes:no;$(out).className=ok?'good':'bad';});}wire('discover','discoverF','Yes. The zero vector is the additive identity.','Try a different input vector and observe the result.');wire('shared','sharedF','Yes. They can coincide visually while differing mathematically.','Having the same drawn location does not make these the same mathematical type.');wire('different','differentF','Yes. Object type and role matter.','Think about location versus the additive identity in a vector space.');wire('choose','chooseF','Yes. An origin specifies a location; a zero vector specifies no displacement.','The question asks for a place, not a displacement.');wire('q1','q1F','Yes. Zero coefficients in any basis describe 0 (zero vector).','A zero vector never requires nonzero coefficients in a basis.');wire('q2','q2F','Yes. This is the additive identity property.','Check what adding zero changes.');$('checkRecall').onclick=()=>{let raw=$('recall').value.replace(/[\s\[\](){}]/g,'').replace(/−/g,'-');let ok=/^0[,;]0$/.test(raw);$('recallF').textContent=ok?'Yes. The zero vector has zero coefficients in every basis.':'Try again. Enter both components, such as (a,b).';$('recallF').className=ok?'good':'bad';};$('hintRecall').onclick=()=>$('recallHint').classList.remove('hidden');$('showConnection').onclick=()=>$('connectionF').classList.remove('hidden');const key='chunklab-V03';$('save').onclick=()=>{let data={};for(let id of ['name','example','meaning','cue','connection'])data[id]=$(id).value;try{localStorage.setItem(key,JSON.stringify(data));$('saveF').textContent='Saved locally on this device.';}catch{$('saveF').textContent='Storage not available: copy your notes.';}};try{let data=JSON.parse(localStorage.getItem(key)||'{}');for(let id of ['name','example','meaning','cue','connection'])$(id).value=data[id]||'';}catch{}render();
-</script><footer>Runs entirely offline. Explanations and mastery checks are distinct; delayed retrieval remains a future feature. Responses are saved only in this browser when you choose Save.</footer></main></body></html>
+</script><footer>Runs entirely offline. Explanations and mastery checks are distinct; delayed retrieval remains a future feature. Responses are saved only in this browser when you choose Save.</footer></main>
+<script>
+/* V03 page navigation and page-local controls. Existing lesson logic and storage keys preserved. */
+(function(){
+'use strict';
+const pages=Array.from(document.querySelectorAll('main section, .wrap section, .container section')).filter(el=>el.querySelector('h2')&&el.closest('main, .wrap, .container'));
+// Exclude subsections if present; each top-level section is one lesson page.
+const sections=pages.filter(el=>!pages.some(parent=>parent!==el&&parent.contains(el)));
+if(!sections.length)return;
+sections.forEach((el,i)=>{el.dataset.chunkPage=String(i+1);el.classList.toggle('chunk-page-current',i===0)});
+const prev=document.getElementById('chunkPrev'),next=document.getElementById('chunkNext'),status=document.getElementById('chunkStatus'),dots=document.getElementById('chunkDots');
+let active=0;const buttons=sections.map((section,i)=>{const b=document.createElement('button');b.type='button';b.textContent=String(i+1);b.title=section.querySelector('h2').textContent.trim();b.setAttribute('aria-label','Page '+(i+1)+': '+b.title);b.addEventListener('click',()=>show(i));dots.appendChild(b);return b});
+function notify(target){target.dispatchEvent(new Event('input',{bubbles:true}));target.dispatchEvent(new Event('change',{bubbles:true}))}
+const groups={};
+function makeMirror(dock,ids){
+ dock.hidden=false;dock.innerHTML='';
+ const heading=document.createElement('strong');heading.textContent='Explore on this page: ';dock.appendChild(heading);
+ ids.forEach(id=>{let src=document.getElementById(id);if(!src)return;const label=document.createElement('label');label.textContent=({ux:'u x',uy:'u y',vx:'v x',vy:'v y',preset:'Example'})[id]||id;let cloned=src.cloneNode(true);cloned.removeAttribute('id');cloned.removeAttribute('name');cloned.value=src.value;cloned.setAttribute('aria-label','This page: '+label.textContent);
+ cloned.addEventListener('input',()=>{src.value=cloned.value;notify(src);synchronize()});
+ cloned.addEventListener('change',()=>{src.value=cloned.value;notify(src);synchronize()});
+ label.appendChild(cloned);dock.appendChild(label)});
+}
+function synchronize(){document.querySelectorAll('.chunk-local-controls [data-source-id]').forEach(el=>{const src=document.getElementById(el.dataset.sourceId);if(src&&el.value!==src.value)el.value=src.value})}
+
+document.querySelectorAll('.chunk-local-controls').forEach(dock=>{
+ const index=sections.indexOf(dock.closest('section'))+1;
+ if(3===8){}
+ else if(groups[index]){makeMirror(dock,groups[index]);for(const label of dock.querySelectorAll('label')){const el=label.querySelector('input,select');if(el){const srcId=groups[index].find(id=>label.textContent.trim().startsWith(({ux:'u x',uy:'u y',vx:'v x',vy:'v y',preset:'Example'})[id]||id));if(srcId)el.dataset.sourceId=srcId}}}
+ else dock.remove();
+});
+function fit(){
+ const el=sections[active];if(!el)return;
+ el.style.zoom='1';
+ const rect=el.getBoundingClientRect(),bottomRoom=window.innerHeight-rect.top-10;
+ if(bottomRoom>250&&el.scrollHeight>bottomRoom){el.style.zoom=String(Math.max(.78,Math.min(1,bottomRoom/el.scrollHeight)))}
+}
+function show(i){
+ active=Math.max(0,Math.min(sections.length-1,i));
+ sections.forEach((s,j)=>{s.classList.toggle('chunk-page-current',j===active);s.hidden=j!==active});
+ buttons.forEach((b,j)=>{b.classList.toggle('active',j===active);b.setAttribute('aria-current',j===active?'page':'false')});
+ status.textContent='Page '+(active+1)+' of '+sections.length;prev.disabled=active===0;next.disabled=active===sections.length-1;
+ 
+ synchronize();window.scrollTo(0,0);requestAnimationFrame(fit);
+}
+prev.addEventListener('click',()=>show(active-1));next.addEventListener('click',()=>show(active+1));
+window.addEventListener('resize',()=>requestAnimationFrame(fit));
+document.querySelectorAll('main button,main input,main select,main details,main textarea').forEach(el=>el.addEventListener('click',()=>requestAnimationFrame(fit)));
+show(0);
+})();
+</script></body></html>
