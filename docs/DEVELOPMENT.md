@@ -28,3 +28,7 @@ Progress, competence, and spaced review are planned. They are **not implemented*
 ## Recovery provenance
 
 V01–V03 and Review01 came from uploaded recovered project archives. V04–V08 were copied without modification from previously committed standalone HTML versions. All previous files are preserved in Git history.
+
+## One-section-per-page layout (adopted November 9, 2026)
+
+All interactive lessons V01–V11 present one instructional section per navigable page, with numbered page jumps and Previous/Next controls. Design each page so its required examples, manipulatives, reflection, and visualizations can be used without returning to other pages. Prefer diagrams on the right alongside explanations, and compact layouts that avoid vertical scrolling on standard desktop displays. For legacy lessons V07–V10, existing shared model values remain intact but mirrored page-local controls expose needed settings on the active page. Do not change existing browser-storage keys or overwrite accepted lesson content when revising layout. Review layouts at multiple viewport sizes; very small screens or accessibility zoom may require scrolling.
