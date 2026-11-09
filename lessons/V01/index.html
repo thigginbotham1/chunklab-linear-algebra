@@ -19,8 +19,31 @@ input[type=range]{accent-color:#165679}
 a{color:#1768a2}
 .pill{background:#eaf1f8;color:#203044}
 svg{background:#0b1a2d;border:1px solid #d7e1ea}
+
+/* Lesson page navigation — layout revision */
+.chunk-pages-nav{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 10px;background:#e9f0f7;border:1px solid #d2dfeb;border-radius:10px;margin:6px 0 9px;position:sticky;top:0;z-index:15}
+.chunk-pages-nav button{font:inherit;border:1px solid #9ab5c8;border-radius:7px;background:white;color:#194a69;padding:5px 9px;cursor:pointer}
+.chunk-pages-nav button:disabled{opacity:.4;cursor:not-allowed}.chunk-pages-nav .active{background:#165679;color:white}
+.chunk-page-dots{display:flex;gap:4px;flex-wrap:wrap}.chunk-page-status{font-size:.82rem;font-weight:700}
+section[data-chunk-page]{display:none!important}
+section[data-chunk-page].chunk-page-current{display:block!important}
+body{font-size:clamp(13px,1.04vw,15px)}header{padding-top:9px!important;padding-bottom:9px!important}header h1{font-size:1.35rem!important;margin:3px 0!important}header p{font-size:.82rem!important;margin:4px 0!important}
+main,.wrap,.container{padding-top:8px!important;padding-bottom:6px!important}
+section[data-chunk-page]{padding-top:10px!important;padding-bottom:10px!important;margin-top:0!important;margin-bottom:0!important}
+section[data-chunk-page] h2{font-size:1.12rem!important;margin:3px 0 7px!important}section[data-chunk-page] p{line-height:1.32!important;margin-top:6px!important;margin-bottom:7px!important}
+section[data-chunk-page] svg{max-height:min(38vh,295px)!important;width:100%;height:auto}
+section[data-chunk-page] .grid,section[data-chunk-page] .viz{column-gap:12px!important}
+section[data-chunk-page] .controls,section[data-chunk-page] .tabs{margin-top:6px!important;margin-bottom:6px!important}
+section[data-chunk-page] .mini,section[data-chunk-page] .explain{padding:9px!important;margin-top:6px!important;margin-bottom:6px!important}
+.chunk-local-controls{display:flex;flex-wrap:wrap;align-items:center;gap:7px;padding:7px;margin:5px 0;background:#eef5fb;border:1px solid #d1e1ef;border-radius:9px}
+.chunk-local-controls label{font-size:.82rem;display:inline-flex;align-items:center;gap:4px}
+.chunk-local-controls input[type=number]{width:60px;min-width:0;padding:4px;border:1px solid #b8cadb;border-radius:5px}
+.chunk-local-controls select{max-width:155px;padding:4px}.chunk-local-controls button{font:inherit;font-size:.82rem;border:1px solid #b3c7d6;border-radius:6px;background:white;color:#174969;padding:5px;cursor:pointer}
+.chunk-local-controls button.active{background:#165679;color:white}
+.chunk-page-screen-note{display:none}
+@media(max-width:760px){.chunk-pages-nav{position:static}.chunk-local-controls{flex-direction:row}section[data-chunk-page] svg{max-height:260px!important}}
 </style></head><body><main><div class="eyebrow">ChunkLab · Offline lesson prototype 0.4</div><h1>V01 · What is a vector?</h1><p class="muted">One mathematical idea, several representations. Explore it, discover the relationship, construct a chunk, retrieve it, and connect it to what you already know.</p>
-<section class="panel"><div class="eyebrow">Explore one example</div><h2>One displacement, different views</h2><div class="tabs" id="tabs"><button data-mode="geometric" class="active">Geometric</button><button data-mode="symbolic">Symbolic</button><button data-mode="numerical">Numerical</button><button data-mode="mapping">Mapping</button></div><div id="modeContent" aria-live="polite"></div><p class="muted">Change modes at any time. The underlying vector is always (3, 2) in the fixed standard coordinate system.</p></section>
+<nav class="chunk-pages-nav" aria-label="Lesson pages"><button type="button" id="chunkPrev">← Previous</button><span class="chunk-page-status" id="chunkStatus"></span><div class="chunk-page-dots" id="chunkDots"></div><button type="button" id="chunkNext">Next →</button></nav><section class="panel"><div class="eyebrow">Explore one example</div><h2>One displacement, different views</h2><div class="tabs" id="tabs"><button data-mode="geometric" class="active">Geometric</button><button data-mode="symbolic">Symbolic</button><button data-mode="numerical">Numerical</button><button data-mode="mapping">Mapping</button></div><div id="modeContent" aria-live="polite"></div><p class="muted">Change modes at any time. The underlying vector is always (3, 2) in the fixed standard coordinate system.</p></section>
 <section class="panel"><div class="eyebrow">Discover</div><h2>Does moving the arrow change the vector?</h2><p>Move the arrow's starting point. Its length and direction stay the same.</p><label>Shift arrow right: <output id="shiftValue">0</output> grid units</label><input type="range" min="-1" max="3" value="0" step="1" id="shift"><div id="shiftGraph"></div><p id="shiftExplanation" class="hint">Moving the arrow without turning or stretching it preserves the displacement vector.</p></section>
 <section class="panel"><div class="eyebrow">Discover before explanation</div><h2>What actually identifies the displacement?</h2><p>Imagine the arrow is moved without changing its length or direction. What makes it the <em>same</em> displacement?</p><div id="discovery"><button class="option" data-right="false">Its starting coordinates</button><button class="option" data-right="true">Its horizontal and vertical changes</button><button class="option" data-right="false">The location of its endpoint alone</button></div><p id="discoverFeedback" aria-live="polite"></p><p class="muted">Try to answer before reading the explanation below.</p></section>
 <section class="panel"><div class="eyebrow">Explain</div><h2>What remains the same?</h2><p>The <strong>vector</strong> is the displacement (three units right, two up). The <strong>coordinates</strong> (3, 2) represent that vector relative to the fixed standard basis. An arrow starting somewhere else can still depict the same displacement.</p><p class="muted">Later, we'll learn that a new basis can give the very same vector different coordinates. That is not the same operation as moving an arrow.</p></section>
@@ -50,4 +73,53 @@ $('checkConnection').onclick=()=>{$('schemaConnectionFeedback').classList.remove
 $('checkRecall').onclick=()=>{const x=$('recallX').value,y=$('recallY').value;const ok=x!==''&&y!==''&&Number(x)===3&&Number(y)===-2;$('recallFeedback').textContent=ok?'Yes: ending minus starting coordinates gives (1 − (−2), 2 − 4) = (3, −2).':(x===''||y===''?'Enter both components first.':'Not quite. Think in terms of changes from start to finish, rather than the endpoint itself.');$('recallFeedback').className=ok?'good':'bad';};
 $('recallHint').onclick=()=>{$('recallHintText').classList.remove('hidden')};
 render();$('shiftGraph').innerHTML=graph();
+</script>
+<script>
+/* V01 page navigation and page-local controls. Existing lesson logic and storage keys preserved. */
+(function(){
+'use strict';
+const pages=Array.from(document.querySelectorAll('main section, .wrap section, .container section')).filter(el=>el.querySelector('h2')&&el.closest('main, .wrap, .container'));
+// Exclude subsections if present; each top-level section is one lesson page.
+const sections=pages.filter(el=>!pages.some(parent=>parent!==el&&parent.contains(el)));
+if(!sections.length)return;
+sections.forEach((el,i)=>{el.dataset.chunkPage=String(i+1);el.classList.toggle('chunk-page-current',i===0)});
+const prev=document.getElementById('chunkPrev'),next=document.getElementById('chunkNext'),status=document.getElementById('chunkStatus'),dots=document.getElementById('chunkDots');
+let active=0;const buttons=sections.map((section,i)=>{const b=document.createElement('button');b.type='button';b.textContent=String(i+1);b.title=section.querySelector('h2').textContent.trim();b.setAttribute('aria-label','Page '+(i+1)+': '+b.title);b.addEventListener('click',()=>show(i));dots.appendChild(b);return b});
+function notify(target){target.dispatchEvent(new Event('input',{bubbles:true}));target.dispatchEvent(new Event('change',{bubbles:true}))}
+const groups={};
+function makeMirror(dock,ids){
+ dock.hidden=false;dock.innerHTML='';
+ const heading=document.createElement('strong');heading.textContent='Explore on this page: ';dock.appendChild(heading);
+ ids.forEach(id=>{let src=document.getElementById(id);if(!src)return;const label=document.createElement('label');label.textContent=({ux:'u x',uy:'u y',vx:'v x',vy:'v y',preset:'Example'})[id]||id;let cloned=src.cloneNode(true);cloned.removeAttribute('id');cloned.removeAttribute('name');cloned.value=src.value;cloned.setAttribute('aria-label','This page: '+label.textContent);
+ cloned.addEventListener('input',()=>{src.value=cloned.value;notify(src);synchronize()});
+ cloned.addEventListener('change',()=>{src.value=cloned.value;notify(src);synchronize()});
+ label.appendChild(cloned);dock.appendChild(label)});
+}
+function synchronize(){document.querySelectorAll('.chunk-local-controls [data-source-id]').forEach(el=>{const src=document.getElementById(el.dataset.sourceId);if(src&&el.value!==src.value)el.value=src.value})}
+
+document.querySelectorAll('.chunk-local-controls').forEach(dock=>{
+ const index=sections.indexOf(dock.closest('section'))+1;
+ if(1===8){}
+ else if(groups[index]){makeMirror(dock,groups[index]);for(const label of dock.querySelectorAll('label')){const el=label.querySelector('input,select');if(el){const srcId=groups[index].find(id=>label.textContent.trim().startsWith(({ux:'u x',uy:'u y',vx:'v x',vy:'v y',preset:'Example'})[id]||id));if(srcId)el.dataset.sourceId=srcId}}}
+ else dock.remove();
+});
+function fit(){
+ const el=sections[active];if(!el)return;
+ el.style.zoom='1';
+ const rect=el.getBoundingClientRect(),bottomRoom=window.innerHeight-rect.top-10;
+ if(bottomRoom>250&&el.scrollHeight>bottomRoom){el.style.zoom=String(Math.max(.78,Math.min(1,bottomRoom/el.scrollHeight)))}
+}
+function show(i){
+ active=Math.max(0,Math.min(sections.length-1,i));
+ sections.forEach((s,j)=>{s.classList.toggle('chunk-page-current',j===active);s.hidden=j!==active});
+ buttons.forEach((b,j)=>{b.classList.toggle('active',j===active);b.setAttribute('aria-current',j===active?'page':'false')});
+ status.textContent='Page '+(active+1)+' of '+sections.length;prev.disabled=active===0;next.disabled=active===sections.length-1;
+ 
+ synchronize();window.scrollTo(0,0);requestAnimationFrame(fit);
+}
+prev.addEventListener('click',()=>show(active-1));next.addEventListener('click',()=>show(active+1));
+window.addEventListener('resize',()=>requestAnimationFrame(fit));
+document.querySelectorAll('main button,main input,main select,main details,main textarea').forEach(el=>el.addEventListener('click',()=>requestAnimationFrame(fit)));
+show(0);
+})();
 </script></body></html>
