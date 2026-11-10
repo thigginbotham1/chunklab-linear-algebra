@@ -25,10 +25,10 @@ The original shortcut continues to work after repository updates because it poin
 ## Repository structure
 
 - `index.html` — course home / offline launcher page
-- `lessons/V01/` through `lessons/V10/` — accepted interactive HTML lessons (earlier lessons also include metadata and specifications)
+- `lessons/V01/` through `lessons/V11/` — accepted interactive HTML lessons; `lessons/V12/` — unapproved interactive draft
 - `reviews/Review01/` — cumulative review
 - `docs/DEVELOPMENT.md` — instructional and approval rules
 - `Launch_Linear_ChunkLab.bat` — Windows entry point
 - `Update_Linear_ChunkLab.ps1` — best-effort GitHub update
 
-Develop new lessons in branches; accept changes into `main` only after review. Matrices are planned as a sixth perspective beginning with V09.
+Develop new lessons for review as drafts; accept only after learner approval. Matrices are a sixth perspective from V09 onward. The homepage now organizes the course into seven proposed conceptual learning groups; see `docs/COURSE_OUTLINE.md` for the complete provisional outline.
