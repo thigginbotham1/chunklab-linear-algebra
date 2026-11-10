@@ -33,9 +33,11 @@
 <section class="panel"><h2>5 · Apply: recover an unknown input</h2><div class="two"><div><p><strong>Challenge A.</strong> A stretches horizontal coordinates by 2 and leaves vertical coordinates unchanged. You observe an output of (6, 3). What input produced it?</p>
 <div class="controls"><label>Input x <input id="qx" type="number" step="1"></label><label>Input y <input id="qy" type="number" step="1"></label><button id="check" class="btn primary">Check answer</button></div><p id="feedback" class="answer" aria-live="polite"></p>
 <details><summary>Hint</summary><p>The forward rule is (x,y) → (2x,y). Undo the first coordinate's doubling; the second coordinate stays unchanged.</p></details>
-<p><strong>Challenge B.</strong> If a transformation flattens the entire plane onto the x-axis, does every output have one unique input?</p><div class="controls"><button id="uniqueNo" class="btn">No</button><button id="uniqueYes" class="btn">Yes</button></div><p id="uniqueFeedback" class="answer"></p>
+<p><strong>Challenge B.</strong> If A flattens the plane onto the x-axis, does every output have one unique input? Experiment here before answering.</p>
+<div class="mini"><strong>Flattening rule: (x, y) → (x, 0)</strong><div class="controls"><label>First x <input id="b1x" type="number" value="1" step=".5"></label><label>First y <input id="b1y" type="number" value="1" step=".5"></label><label>Second x <input id="b2x" type="number" value="1" step=".5"></label><label>Second y <input id="b2y" type="number" value="-2" step=".5"></label><button id="flattenTest" class="btn primary">Apply flattening</button></div><p id="flattenReadout" class="formula" aria-live="polite">Set two input vectors, then apply the rule to see their outputs.</p><p id="flattenCompare" class="note"></p></div>
+<div class="controls"><button id="uniqueNo" class="btn">No</button><button id="uniqueYes" class="btn">Yes</button></div><p id="uniqueFeedback" class="answer"></p>
 <div class="mini"><strong>Connect to V07–V11.</strong> Zero determinant, lost independent directions, and a nontrivial kernel describe the same obstacle to invertibility. The kernel term means all inputs sent to zero; we will explore it in more depth later.</div>
-</div><div class="viz"><strong>Target output and your proposed input</strong><svg id="g5" viewBox="0 0 460 360" role="img" aria-label="Target output and current proposed recovered input"></svg><p id="challengeReadout" class="note"></p></div></div></section>
+</div><div class="viz"><strong id="g5Title">Challenge A · target and proposed input</strong><div class="controls"><button id="viewA" class="btn" aria-pressed="true">Graph A</button><button id="viewB" class="btn" aria-pressed="false">Graph B</button></div><svg id="g5" viewBox="0 0 460 360" role="img" aria-label="Target output and current proposed recovered input"></svg><p id="challengeReadout" class="note"></p></div></div></section>
 <section class="panel"><h2>6 · Retrieve: make the chunk yours</h2><div class="two"><div><p>Explain in your own words how to recognize an invertible transformation, and what the inverse does.</p><textarea id="notes" placeholder="An inverse is possible when…"></textarea><p><button id="save" class="btn primary">Save my explanation</button> <span id="saved" class="note"></span></p><div class="mini"><strong>One-sentence retrieval cue</strong><p>Can each output be traced uniquely back to its original input? If so, an inverse exists. If some directions collapse together, information has been lost.</p></div></div><div class="viz"><strong>Quick visual reminder</strong><svg id="g6" viewBox="0 0 460 360" role="img" aria-label="A vector and its invertible forward and reverse outputs"></svg><p class="note">A⁻¹(Av) = v. It is a property of the transformation, not of a particular example.</p></div></div></section>
 <footer>V12 draft · Offline-ready · Awaiting learner review</footer>
 </main>
@@ -114,7 +116,24 @@ mapping:['One-to-one and onto','For a 2×2 linear map, invertibility means every
 matrix:['Identity and determinant','The inverse matrix satisfies A⁻¹A = AA⁻¹ = I. In two dimensions, det(A) ≠ 0 exactly when an inverse exists.','A⁻¹A = I','What does zero determinant indicate?','The transformed unit square has zero area and independent directions have collapsed.']
 };
 function p4(){const {M,v}=fields(4),w=apply(M,v),I=inverse(M),data=views[view];$('viewtitle').textContent=data[0];$('viewtext').textContent=data[1];$('viewexample').textContent=data[2];$('viewquestion').textContent=data[3];$('viewanswer').textContent=data[4];document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));graph('g4',[[v,'#1479b9','v'],[w,'#d07b27','Av'],...(I?[[apply(I,w),'#8545c5','A⁻¹Av',10]]:[])])}
-function p5(){const x=Number($('qx').value)||0,y=Number($('qy').value)||0;graph('g5',[[[6,3],'#d07b27','target'],[[x,y],'#1479b9','guess'],...(success?[[[3,3],'#8545c5','solution',12]]:[])]);$('challengeReadout').textContent='A transforms your proposed input '+vec([x,y])+' into '+vec([2*x,y])+'. Target: (6, 3).'}
+let p5GraphMode='A',p5FlattenShown=false;
+function bInputs(){return [[Number($('b1x').value)||0,Number($('b1y').value)||0],[Number($('b2x').value)||0,Number($('b2y').value)||0]]}
+function p5(){
+ $('viewA').setAttribute('aria-pressed',String(p5GraphMode==='A'));$('viewB').setAttribute('aria-pressed',String(p5GraphMode==='B'));
+ if(p5GraphMode==='A'){
+  const x=Number($('qx').value)||0,y=Number($('qy').value)||0;
+  $('g5Title').textContent='Challenge A · target and proposed input';
+  graph('g5',[[[6,3],'#d07b27','target'],[[x,y],'#1479b9','guess'],...(success?[[[3,3],'#8545c5','solution',12]]:[])]);
+  $('challengeReadout').textContent='A transforms your proposed input '+vec([x,y])+' into '+vec([2*x,y])+'. Target: (6, 3).';
+ }else{
+  const [u,v]=bInputs(),f=a=>[a[0],0],w=f(u),z=f(v),distinct=u.some((k,i)=>k!==v[i]),same=w.every((k,i)=>k===z[i]);
+  $('g5Title').textContent='Challenge B · flatten two input vectors';
+  graph('g5',[[u,'#1479b9','input 1'],[v,'#2c9c7c','input 2'],...(p5FlattenShown?[[w,'#d07b27','output 1'],[z,'#8545c5','output 2',12]]:[])]);
+  $('challengeReadout').textContent=p5FlattenShown?'Blue and green are original inputs; orange and purple are flattened outputs.':'Blue and green show the two inputs. Select Apply flattening to plot their outputs.';
+  $('flattenReadout').textContent=p5FlattenShown?'Input 1 '+vec(u)+' → '+vec(w)+'; Input 2 '+vec(v)+' → '+vec(z):'Set two input vectors, then apply the rule to see their outputs.';
+  $('flattenCompare').textContent=p5FlattenShown?(distinct&&same?'Different inputs produce exactly the same output. What would an inverse have to do?':same?'These inputs are identical, so try making them different.':'These outputs differ. Try keeping x the same while changing y.'):'';
+ }
+}
 function p6(){graph('g6',[[[2,1],'#1479b9','v'],[[4,1],'#d07b27','Av'],[[2,1],'#8545c5','back',12]])}
 for(let i=1;i<=4;i++){const ids=i===2?['preset','x1','y1','x2','y2']:['preset','x','y'];for(const k of ids){const el=$('p'+i+k);if(el)el.addEventListener('input',()=>{if(i===1){p1Reset()}if(i===2)p2();if(i===3){revealed=false;$('p3inverse').hidden=true;$('p3chain').hidden=true;p3()}if(i===4)p4()})}}
 $('p1forward').onclick=()=>p1Animate('forward');
@@ -123,10 +142,14 @@ $('p2collapse').onclick=()=>{$('p2preset').value='flatten';$('p2x1').value=1;$('
 $('p3reveal').onclick=()=>{revealed=true;$('p3inverse').hidden=false;$('p3chain').hidden=false;p3()};
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;$('viewanswer').hidden=true;p4()});
 $('viewreason').onclick=()=>$('viewanswer').hidden=!$('viewanswer').hidden;
-for(const id of ['qx','qy'])$(id).addEventListener('input',()=>{success=false;p5()});
+for(const id of ['qx','qy'])$(id).addEventListener('input',()=>{success=false;p5GraphMode='A';p5()});
+for(const id of ['b1x','b1y','b2x','b2y'])$(id).addEventListener('input',()=>{p5GraphMode='B';p5FlattenShown=false;p5()});
+$('viewA').onclick=()=>{p5GraphMode='A';p5()};
+$('viewB').onclick=()=>{p5GraphMode='B';p5()};
+$('flattenTest').onclick=()=>{p5GraphMode='B';p5FlattenShown=true;p5()};
 $('check').onclick=()=>{const ok=$('qx').value!==''&&$('qy').value!==''&&Number($('qx').value)===3&&Number($('qy').value)===3;success=ok;$('feedback').textContent=ok?'Correct. (3,3) produces (6,3), so A⁻¹(6,3)=(3,3).':'Not quite. The horizontal output is twice the input; the vertical output is unchanged.';$('feedback').className='answer '+(ok?'good':'bad');p5()};
-$('uniqueNo').onclick=()=>{$('uniqueFeedback').textContent='Correct. Every (a,0) has infinitely many preimages (a,y).';$('uniqueFeedback').className='answer good'};
-$('uniqueYes').onclick=()=>{$('uniqueFeedback').textContent='Try inputs (1,1) and (1,−2) under flattening. Where do they go?';$('uniqueFeedback').className='answer bad'};
+$('uniqueNo').onclick=()=>{$('uniqueFeedback').textContent='Correct. Every (a,0) has infinitely many preimages (a,y).';$('uniqueFeedback').className='answer good';p5GraphMode='B';p5()};
+$('uniqueYes').onclick=()=>{$('uniqueFeedback').textContent='Apply flattening to the two vectors above. Can two different starting points reach one output?';$('uniqueFeedback').className='answer bad';p5GraphMode='B';p5()};
 $('save').onclick=()=>{try{localStorage.setItem('chunklab-V12',JSON.stringify({notes:$('notes').value}));$('saved').textContent='Saved locally.'}catch{$('saved').textContent='Browser storage unavailable. Please copy your notes.'}};
 try{$('notes').value=JSON.parse(localStorage.getItem('chunklab-V12')||'{}').notes||''}catch{}
 const pages=[...document.querySelectorAll('main > section.panel')],dots=$('dots');let page=0;
