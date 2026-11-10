@@ -1,6 +1,6 @@
 # Linear Algebra ChunkLab · Proposed course grouping (November 10, 2026)
 
-This is a provisional instructional sequence, not a claim that future lessons have been built. Existing accepted lessons V01–V11 remain unchanged. V12 is a draft.
+This is a provisional instructional sequence, not a claim that future lessons have been built. Existing lessons V01–V12 are accepted as of November 10, 2026.
 
 1. **The Language of Vectors** (V01–V03): Vectors, Coordinates and Bases, Zero Vector.
 2. **Building and Reaching with Vectors** (V04–V08): Addition, Scalar Multiplication, Linear Combinations, Span, Independence.
