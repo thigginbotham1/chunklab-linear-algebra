@@ -25,7 +25,7 @@ The original shortcut continues to work after repository updates because it poin
 ## Repository structure
 
 - `index.html` — course home / offline launcher page
-- `lessons/V01/` through `lessons/V11/` — accepted interactive HTML lessons; `lessons/V12/` — unapproved interactive draft
+- `lessons/V01/` through `lessons/V12/` — accepted interactive HTML lessons
 - `reviews/Review01/` — cumulative review
 - `docs/DEVELOPMENT.md` — instructional and approval rules
 - `Launch_Linear_ChunkLab.bat` — Windows entry point
