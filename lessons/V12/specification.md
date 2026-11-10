@@ -1,5 +1,5 @@
 # V12 · Inverse Transformations
-Status: draft, pending review.
+Status: accepted November 10, 2026.
 
 ## Learning objectives
 - Experience a linear transformation and its reversal using one input vector.
@@ -10,7 +10,7 @@ Status: draft, pending review.
 - Recover an unknown input from a known output and explain why singular matrices are not invertible.
 
 ## Design
-Six independent navigable pages, numbered page buttons, Previous/Next, Course home and lesson switcher on the top row. Self-contained controls; right-hand diagrams; compact desktop layout; optional reasoning; offline operation. Browser storage key: chunklab-V12 (new; preserves V01–V11 keys). Status remains draft until explicit learner approval.
+Six independent navigable pages, numbered page buttons, Previous/Next, Course home and lesson switcher on the top row. Self-contained controls; right-hand diagrams; compact desktop layout; optional reasoning; offline operation. Browser storage key: chunklab-V12 (new; preserves V01–V11 keys). Approved November 10, 2026; retain the existing storage key and navigation.
 
 ## Page 1 motion revision (November 10, 2026)
 
@@ -19,7 +19,7 @@ Six independent navigable pages, numbered page buttons, Previous/Next, Course ho
 - Moving coordinates update each animation frame. Buttons trigger motion, while editing the matrix or input resets the display without moving it.
 - Animation honors reduced-motion preferences. Repeated clicks and input changes cancel the previous animation safely.
 - Singular transforms do not offer a false inverse; Undo explains the information loss.
-- Only page 1 functionality is modified. Draft remains unaccepted pending visual learner review.
+- Only page 1 functionality is modified. Originally introduced as a draft; approved November 10, 2026.
 
 ## Page 5 self-contained challenge revision (November 10)
 
@@ -30,7 +30,7 @@ Challenge B now has its own two vector-input pairs, an Apply flattening action, 
 - Challenge B's Yes/No controls now answer an explicitly yes-or-no question: can every flattened output be traced back to exactly one input? The experiment and question remain on the same page.
 - Added a self-contained determinant laboratory between information loss and constructing the inverse. Its editable a, b, c, d controls calculate ad−bc live and show the original unit square and its transformed parallelogram/line/point on the right.
 - Added a dependent-column preset A = [2 4; 1 2] with det = 0 and an explanation that A(1,0) = A(−1,1) = (2,1), contrasting an invertible stretch matrix with det = 2.
-- There are now seven navigable section pages, with existing exercises, storage, and course navigation preserved. Still a draft pending learner review.
+- There are now seven navigable section pages, with existing exercises, storage, and course navigation preserved. Approved November 10, 2026.
 
 ## Motion across all pages (November 10, 2026)
 
@@ -43,4 +43,4 @@ All seven sections now have meaningful, button-triggered animations instead of j
 - Page 6: independent challenge-specific animations let the student test a proposed input or flatten two inputs without leaving the page.
 - Page 7: a compact replay provides a final retrieval demonstration of an invertible transformation and its inverse.
 
-Animation triggers do not rely on controls from other pages. Editing an input or changing pages stops in-progress animations. Reduced-motion preferences skip motion. All existing note storage keys are unchanged. Layout is pending learner visual review.
+Animation triggers do not rely on controls from other pages. Editing an input or changing pages stops in-progress animations. Reduced-motion preferences skip motion. All existing note storage keys are unchanged. Learner accepted the final animated seven-page layout November 10, 2026.
