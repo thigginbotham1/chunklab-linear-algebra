@@ -4,7 +4,7 @@
 :root{font-family:system-ui,Segoe UI,sans-serif;color:#203044;background:#f3f6fa}*{box-sizing:border-box}body{margin:0}header{background:#102a43;color:white;padding:10px max(14px,calc((100vw - 1080px)/2))}header h1{font-size:1.4rem;margin:4px 0}header p{color:#d4e2ed;font-size:.86rem;margin:3px 0}.tag{background:#fff0d0;color:#795400;padding:4px 9px;border-radius:9px;font-weight:700;font-size:.82rem}.nav{position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;background:#e8f0f7;border-bottom:1px solid #cadae8;padding:7px}.btn,.nav a{display:inline-block;cursor:pointer;font:inherit;color:#174968;background:#f8fbff;border:1px solid #adc4d5;border-radius:7px;padding:7px 10px;text-decoration:none}.btn.primary,.btn[aria-pressed=true],.active{background:#165679!important;color:white!important}.btn:disabled{opacity:.4;cursor:default}.nav select{border:1px solid #adc4d5;background:white;border-radius:7px;padding:7px;color:#174968}.dots{display:flex;gap:3px}.dots button{padding:6px 9px;font-size:.85rem}.wrap{max-width:1080px;margin:auto;padding:10px}.panel{display:none;background:#fff;border:1px solid #dbe4ed;border-radius:12px;padding:15px}.panel.on{display:block}.panel h2{font-size:1.18rem;margin:0 0 7px}.panel h3{font-size:1rem;margin:6px 0}.panel p{line-height:1.38;margin:7px 0}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.98fr);gap:14px;align-items:start}.viz{background:#fbfdff;border:1px solid #d7e2ed;border-radius:10px;padding:10px}.viz svg{display:block;width:100%;max-height:min(39vh,320px);height:auto}.controls,.tabs,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:8px 0}.controls label{display:flex;align-items:center;gap:5px;font-size:.84rem;font-weight:600}.controls input[type=number]{width:64px;padding:5px;border:1px solid #adc3d3;border-radius:6px;font:inherit}.controls select{max-width:165px;border:1px solid #adc3d3;border-radius:6px;padding:6px;font:inherit}.mini{background:#f0f5fa;border-radius:9px;padding:10px;margin:9px 0}.note{font-size:.83rem;color:#526d80}.formula{font-family:Georgia,serif;font-size:1.1rem}.matrix{display:inline-grid;grid-template-columns:repeat(2,2.25em);gap:3px;border-left:2px solid;border-right:2px solid;text-align:center;padding:3px 7px;vertical-align:middle}.matrix span{font-family:Georgia,serif}.legend{font-size:.84rem}.swatch{width:11px;height:11px;border-radius:2px;display:inline-block;margin-right:4px}.answer{min-height:22px;font-weight:650}.good{color:#16704d}.bad{color:#ac4725}details{padding:8px;border-radius:8px;background:#f3f7fb;margin:7px 0}summary{cursor:pointer;font-weight:650}textarea{width:100%;font:inherit;border:1px solid #adc3d3;border-radius:8px;padding:10px;min-height:70px}.readout{font-weight:650}.small{font-size:.83rem}footer{text-align:center;padding:10px;color:#587082;font-size:.8rem}
 @media(min-width:761px) and (max-height:760px){.panel{padding:10px;font-size:.9rem}.panel p{margin:5px 0}.mini{padding:7px;margin:5px 0}.viz svg{max-height:245px}.nav{padding:4px}.btn{padding:5px 8px}}
 @media(max-width:760px){.two{grid-template-columns:1fr}.viz svg{max-height:245px}.nav{position:static}}
-</style></head><body>
+.motion-control{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#f3f8fd;border:1px solid #d2e0ed;border-radius:8px;padding:6px 9px;margin:6px 0}.motion-control label{font-size:.82rem;font-weight:650;white-space:nowrap}.motion-control input{flex:1;min-width:120px;accent-color:#165679}.motion-control output{font-variant-numeric:tabular-nums}</style></head><body>
 <header><span class="tag">Linear Algebra · V12 · Accepted</span><h1>Inverse transformations: can you undo the move?</h1><p>Find your way back, discover when reversal fails, and connect geometry to the inverse matrix.</p></header>
 <nav class="nav" aria-label="Lesson navigation"><button id="previous" class="btn">← Previous</button><span id="position" class="small">Page 1 of 6</span><div id="dots" class="dots"></div><button id="next" class="btn primary">Next →</button><a href="../../index.html">⌂ Course home</a><label class="small">Lesson <select id="choose" aria-label="Go to another lesson"><option value="">Choose…</option></select></label></nav>
 <main class="wrap">
@@ -12,12 +12,12 @@
 <div class="controls"><label>Transformation <select id="p1preset"></select></label><label>x <input id="p1x" type="number" value="2" step=".5"></label><label>y <input id="p1y" type="number" value="1" step=".5"></label></div>
 <div class="mini"><strong>Three different objects</strong><p id="p1matrix"></p><p id="p1out" class="formula" aria-live="off"></p><p id="p1moving" class="formula readout" aria-live="off"></p><p class="note">The matrix is a rule. The vector is an input. The output is a new vector, not the matrix.</p></div>
 <p><strong>Predict:</strong> Can you get the input back from the output if no information was lost?</p>
-<div class="controls"><button id="p1forward" class="btn" aria-pressed="true">1 · Apply A</button><button id="p1back" class="btn">2 · Undo A</button></div><p id="p1answer" class="readout" aria-live="polite"></p><details><summary>Why is the reverse called an inverse?</summary><p>The inverse transformation is a rule which sends each output back to the input that produced it. It works for every input when A is invertible, not just for one chosen arrow.</p></details>
+<div class="controls"><button id="p1forward" class="btn" aria-pressed="true">1 · Apply A</button><button id="p1back" class="btn">2 · Undo A</button></div><div class="motion-control"><label for="scrub1">Move by hand <output id="scrub1value">0%</output></label><input type="range" id="scrub1" min="0" max="100" value="0" step="1" aria-label="Drag to change vector position and numbers"></div><p id="p1answer" class="readout" aria-live="polite"></p><details><summary>Why is the reverse called an inverse?</summary><p>The inverse transformation is a rule which sends each output back to the input that produced it. It works for every input when A is invertible, not just for one chosen arrow.</p></details>
 </div><div class="viz"><strong>Start → output → recovered start</strong><svg id="g1" viewBox="0 0 460 360" role="img" aria-label="Coordinate grid with original vector, transformed vector and recovered input"></svg><div class="legend"><span><i class="swatch" style="background:#1479b9"></i>Input v</span><span><i class="swatch" style="background:#d07b27"></i>Output Av</span><span><i class="swatch" style="background:#1479b9"></i>Recovered v (solid blue)</span></div></div></div></section>
 <section class="panel"><h2>2 · Discover: when can reversal fail?</h2><div class="two"><div><p>Some transformations stretch, rotate, or shear the plane without losing directions. Others flatten the plane onto a line, making several different inputs share one output.</p>
 <div class="controls"><label>Transformation <select id="p2preset"></select></label></div><p><strong>Compare two distinct input vectors</strong> under the same matrix. Their orange output arrows may coincide.</p>
 <div class="controls"><label>First x <input id="p2x1" type="number" value="1" step=".5"></label><label>First y <input id="p2y1" type="number" value="1" step=".5"></label><label>Second x <input id="p2x2" type="number" value="1" step=".5"></label><label>Second y <input id="p2y2" type="number" value="-2" step=".5"></label></div>
-<p id="p2status" class="readout"></p><div class="controls"><button id="p2animate" class="btn primary">Animate both outputs</button><button id="p2collapse" class="btn">Try flattening example</button></div><p id="p2motion" class="note" aria-live="off">Click Animate to follow each vector to its output.</p>
+<p id="p2status" class="readout"></p><div class="controls"><button id="p2animate" class="btn primary">Animate both outputs</button><button id="p2collapse" class="btn">Try flattening example</button></div><div class="motion-control"><label for="scrub2">Move by hand <output id="scrub2value">0%</output></label><input type="range" id="scrub2" min="0" max="100" value="0" step="1" aria-label="Drag to change vector position and numbers"></div><p id="p2motion" class="note" aria-live="off">Click Animate to follow each vector to its output.</p>
 <div class="mini"><strong>Why information loss matters</strong><p>If two different inputs produce the same output, a single inverse rule would have to send that output back to two different places. It cannot do both.</p></div>
 </div><div class="viz"><strong>Blue and green inputs; orange and purple outputs</strong><svg id="g2" viewBox="0 0 460 360" role="img" aria-label="Two input arrows and their two transformed outputs"></svg><div class="legend"><span><i class="swatch" style="background:#1479b9"></i>Input 1</span><span><i class="swatch" style="background:#2c9c7c"></i>Input 2</span><span><i class="swatch" style="background:#d07b27"></i>Output 1</span><span><i class="swatch" style="background:#8545c5"></i>Output 2</span></div></div></div></section>
 <section class="panel"><h2>3 · Determinant laboratory: why does zero prevent an inverse?</h2><div class="two"><div>
@@ -25,19 +25,19 @@
 <div class="controls"><label>Example <select id="detPreset"><option value="stretch">Horizontal stretch</option><option value="shear">Shear</option><option value="turn">Quarter-turn</option><option value="flatten">Flatten onto line</option><option value="dependent">Dependent columns (2,4;1,2)</option><option value="zero">Collapse to zero</option><option value="custom">Custom entries</option></select></label></div>
 <div class="controls"><label>a <input id="detA" type="number" value="2" step=".5"></label><label>b <input id="detB" type="number" value="0" step=".5"></label><label>c <input id="detC" type="number" value="0" step=".5"></label><label>d <input id="detD" type="number" value="1" step=".5"></label></div>
 <div class="mini"><strong>Calculate while changing the columns</strong><p class="formula" id="detMatrix"></p><p class="formula" id="detCalculation" aria-live="polite"></p><p id="detArea" class="readout"></p><p id="detConclusion"></p></div>
-<div class="controls"><button id="detAnimate" class="btn primary">Animate square transformation</button></div><p id="detMotion" class="note" aria-live="off">Watch the unit square transform; its area will change with the moving shape.</p><p><strong>Predict:</strong> What happens to the area and the inverse if the columns become parallel?</p>
+<div class="controls"><button id="detAnimate" class="btn primary">Animate square transformation</button></div><div class="motion-control"><label for="scrub3">Move by hand <output id="scrub3value">0%</output></label><input type="range" id="scrub3" min="0" max="100" value="0" step="1" aria-label="Drag to change vector position and numbers"></div><p id="detMotion" class="note" aria-live="off">Watch the unit square transform; its area will change with the moving shape.</p><p><strong>Predict:</strong> What happens to the area and the inverse if the columns become parallel?</p>
 <div class="controls"><button id="detParallel" class="btn">Make columns parallel</button><button id="detIndependent" class="btn">Restore independent columns</button></div>
 <details><summary>Reveal the mathematical connection</summary><p>For A = [a b; c d], det(A) = ad − bc. When this number is nonzero, the two columns are independent, so each output has a unique input and A⁻¹ exists. When it is zero, the unit square collapses to zero area and different inputs become indistinguishable. For example, with A = [2 4; 1 2], det(A) = 2×2 − 4×1 = 0. The two distinct inputs (1,0) and (−1,1) both give the same output (2,1): A(1,0) = (2,1) and A(−1,1) = (2,1). By contrast, [2 0; 0 1] has determinant 2, so it can be inverted. The inverse formula requires division by ad−bc, which is impossible when the determinant is zero.</p></details>
 </div><div class="viz"><strong>Original unit square → transformed shape</strong><svg id="detGraph" viewBox="0 0 460 360" role="img" aria-label="Original dotted unit square and transformed parallelogram from matrix columns"></svg><div class="legend"><span><i class="swatch" style="background:#1479b9"></i>Original square (dashed)</span><span><i class="swatch" style="background:#8545c5"></i>Transformed shape</span></div><p class="note" id="detGraphNote"></p></div></div></section>
 <section class="panel"><h2>4 · Construct the inverse rule</h2><div class="two"><div><p>For an invertible matrix, the inverse <strong>A⁻¹</strong> reverses A. Applying A then A⁻¹ is the <strong>identity</strong> transformation: every vector returns to itself.</p>
 <div class="controls"><label>Transformation <select id="p3preset"></select></label><label>Input x <input id="p3x" type="number" value="2" step=".5"></label><label>Input y <input id="p3y" type="number" value="1" step=".5"></label></div>
-<div class="mini"><p id="p3mat" class="formula"></p><p id="p3det"></p><button id="p3reveal" class="btn primary">Reveal inverse (if it exists)</button><button id="p3animate" class="btn">Animate A then A⁻¹</button><p id="p3inverse" class="formula" hidden></p><p id="p3chain" class="formula" hidden></p><p id="p3motion" class="note" aria-live="off">Follow a vector through the two operations.</p></div>
+<div class="mini"><p id="p3mat" class="formula"></p><p id="p3det"></p><button id="p3reveal" class="btn primary">Reveal inverse (if it exists)</button><button id="p3animate" class="btn">Animate A then A⁻¹</button><p id="p3inverse" class="formula" hidden></p><p id="p3chain" class="formula" hidden></p><div class="motion-control"><label for="scrub4">Move by hand <output id="scrub4value">0%</output></label><input type="range" id="scrub4" min="0" max="100" value="0" step="1" aria-label="Drag to change vector position and numbers"></div><p id="p3motion" class="note" aria-live="off">Follow a vector through the two operations.</p></div>
 <details><summary>Where does the 2×2 inverse formula come from?</summary><p>For A = [a b; c d], look for a matrix whose product with A is the identity [1 0; 0 1]. Solving those four equations gives A⁻¹ = 1/(ad−bc) [d −b; −c a]. The denominator is the determinant: when it is zero, this formula cannot produce an inverse.</p></details>
 </div><div class="viz"><strong>What the inverse does to the output</strong><svg id="g3" viewBox="0 0 460 360" role="img" aria-label="A vector transformed and sent back by its inverse"></svg><p class="note">The purple arrow returns to the same endpoint as the blue input when the inverse exists.</p></div></div></section>
 <section class="panel"><h2>5 · One idea, six representations</h2><div class="two"><div><div class="controls"><label>Current example <select id="p4preset"></select></label><label>x <input id="p4x" type="number" value="2" step=".5"></label><label>y <input id="p4y" type="number" value="1" step=".5"></label></div>
 <div class="tabs" role="tablist" aria-label="Mathematical representations"><button class="btn" data-view="geometric">Geometric</button><button class="btn" data-view="algebraic">Algebraic</button><button class="btn" data-view="columns">Columns</button><button class="btn" data-view="basis">Basis</button><button class="btn" data-view="mapping">Mapping</button><button class="btn" data-view="matrix">Matrix</button></div>
 <div class="mini"><h3 id="viewtitle"></h3><p id="viewtext"></p><p id="viewexample" class="formula"></p></div>
-<p><strong>Reflect:</strong> <span id="viewquestion"></span></p><button id="viewreason" class="btn">Reveal possible reasoning</button><button id="p4animate" class="btn primary">Animate this view</button><p id="viewanswer" hidden></p><p id="p4motion" class="note" aria-live="off">Try each representation, then animate the same rule.</p>
+<p><strong>Reflect:</strong> <span id="viewquestion"></span></p><button id="viewreason" class="btn">Reveal possible reasoning</button><button id="p4animate" class="btn primary">Animate this view</button><p id="viewanswer" hidden></p><div class="motion-control"><label for="scrub5">Move by hand <output id="scrub5value">0%</output></label><input type="range" id="scrub5" min="0" max="100" value="0" step="1" aria-label="Drag to change vector position and numbers"></div><p id="p4motion" class="note" aria-live="off">Try each representation, then animate the same rule.</p>
 </div><div class="viz"><strong>Same example, viewed differently</strong><svg id="g4" viewBox="0 0 460 360" role="img" aria-label="Input, matrix output and restored vector"></svg><p class="note">Blue: input; orange: output; purple: recovered input when A is invertible.</p></div></div></section>
 <section class="panel"><h2>6 · Apply: recover an unknown input</h2><div class="two"><div><p><strong>Challenge A.</strong> A stretches horizontal coordinates by 2 and leaves vertical coordinates unchanged. You observe an output of (6, 3). What input produced it?</p>
 <div class="controls"><label>Input x <input id="qx" type="number" step="1"></label><label>Input y <input id="qy" type="number" step="1"></label><button id="check" class="btn primary">Check answer</button><button id="p5animateA" class="btn">Animate proposed input</button></div><p id="feedback" class="answer" aria-live="polite"></p>
@@ -46,8 +46,8 @@
 <div class="mini"><strong>Flattening rule: (x, y) → (x, 0)</strong><div class="controls"><label>First x <input id="b1x" type="number" value="1" step=".5"></label><label>First y <input id="b1y" type="number" value="1" step=".5"></label><label>Second x <input id="b2x" type="number" value="1" step=".5"></label><label>Second y <input id="b2y" type="number" value="-2" step=".5"></label><button id="flattenTest" class="btn primary">Animate flattening</button></div><p id="flattenReadout" class="formula" aria-live="polite">Set two input vectors, then apply the rule to see their outputs.</p><p id="flattenCompare" class="note"></p></div>
 <div class="controls"><button id="uniqueNo" class="btn">No</button><button id="uniqueYes" class="btn">Yes</button></div><p id="uniqueFeedback" class="answer"></p>
 <div class="mini"><strong>Connect to V07–V11.</strong> Zero determinant, lost independent directions, and a nontrivial kernel describe the same obstacle to invertibility. The kernel term means all inputs sent to zero; we will explore it in more depth later.</div>
-</div><div class="viz"><strong id="g5Title">Challenge A · target and proposed input</strong><div class="controls"><button id="viewA" class="btn" aria-pressed="true">Graph A</button><button id="viewB" class="btn" aria-pressed="false">Graph B</button></div><svg id="g5" viewBox="0 0 460 360" role="img" aria-label="Target output and current proposed recovered input"></svg><p id="challengeReadout" class="note"></p><p id="p5motion" class="note" aria-live="off">Use the animation button for the current challenge.</p></div></div></section>
-<section class="panel"><h2>7 · Retrieve: make the chunk yours</h2><div class="two"><div><p>Explain in your own words how to recognize an invertible transformation, and what the inverse does.</p><textarea id="notes" placeholder="An inverse is possible when…"></textarea><p><button id="save" class="btn primary">Save my explanation</button> <span id="saved" class="note"></span></p><div class="mini"><strong>One-sentence retrieval cue</strong><p>Can each output be traced uniquely back to its original input? If so, an inverse exists. If some directions collapse together, information has been lost.</p></div></div><div class="viz"><strong>Quick visual reminder</strong><div class="controls"><button id="p6animate" class="btn primary">Replay outward and back</button></div><p id="p6motion" class="note" aria-live="off">Predict the endpoint before replaying the inverse.</p><svg id="g6" viewBox="0 0 460 360" role="img" aria-label="A vector and its invertible forward and reverse outputs"></svg><p class="note">A⁻¹(Av) = v. It is a property of the transformation, not of a particular example.</p></div></div></section>
+</div><div class="viz"><strong id="g5Title">Challenge A · target and proposed input</strong><div class="controls"><button id="viewA" class="btn" aria-pressed="true">Graph A</button><button id="viewB" class="btn" aria-pressed="false">Graph B</button></div><svg id="g5" viewBox="0 0 460 360" role="img" aria-label="Target output and current proposed recovered input"></svg><p id="challengeReadout" class="note"></p><div class="motion-control"><label for="scrub6">Move by hand <output id="scrub6value">0%</output></label><input type="range" id="scrub6" min="0" max="100" value="0" step="1" aria-label="Drag to change vector position and numbers"></div><p id="p5motion" class="note" aria-live="off">Use the animation button for the current challenge.</p></div></div></section>
+<section class="panel"><h2>7 · Retrieve: make the chunk yours</h2><div class="two"><div><p>Explain in your own words how to recognize an invertible transformation, and what the inverse does.</p><textarea id="notes" placeholder="An inverse is possible when…"></textarea><p><button id="save" class="btn primary">Save my explanation</button> <span id="saved" class="note"></span></p><div class="mini"><strong>One-sentence retrieval cue</strong><p>Can each output be traced uniquely back to its original input? If so, an inverse exists. If some directions collapse together, information has been lost.</p></div></div><div class="viz"><strong>Quick visual reminder</strong><div class="controls"><label>Input x <input id="p6x" type="number" value="2" step=".5"></label><label>Input y <input id="p6y" type="number" value="1" step=".5"></label><label>Stretch x <input id="p6scale" type="number" value="2" step=".5"></label></div><div class="controls"><button id="p6animate" class="btn primary">Replay outward and back</button></div><div class="motion-control"><label for="scrub7">Move by hand <output id="scrub7value">0%</output></label><input type="range" id="scrub7" min="0" max="100" value="0" step="1" aria-label="Drag to change vector position and numbers"></div><p id="p6motion" class="note" aria-live="off">Predict the endpoint before replaying the inverse.</p><svg id="g6" viewBox="0 0 460 360" role="img" aria-label="A vector and its invertible forward and reverse outputs"></svg><p class="note">A⁻¹(Av) = v. It is a property of the transformation, not of a particular example.</p></div></div></section>
 <footer>V12 accepted · Offline-ready</footer>
 </main>
 <script>
@@ -69,26 +69,28 @@ let lessonFrame=null, lessonToken=0;
 function stopLessonMotion(){lessonToken++;if(lessonFrame!==null){cancelAnimationFrame(lessonFrame);lessonFrame=null}}
 function mixPoint(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t]}
 function mixMatrix(a,b,t){return a.map((x,i)=>x+(b[i]-x)*t)}
-function lessonAnimate(render,duration=1400){
+function setScrub(n,t){if(!n)return;const el=$('scrub'+n);if(!el)return;el.value=Math.round(t*100);$('scrub'+n+'value').textContent=Math.round(t*100)+'%'}
+function lessonAnimate(render,duration=1400,manual=null,page=0){
  stopLessonMotion();const token=lessonToken;
- if(p1ReducedMotion()){render(1);return}
- let began=null;
- function step(time){if(token!==lessonToken)return;if(began===null)began=time;
-  const t=Math.min(1,(time-began)/duration),smooth=t*t*(3-2*t);
-  render(smooth);
-  if(t<1)lessonFrame=requestAnimationFrame(step);else lessonFrame=null}
- render(0);lessonFrame=requestAnimationFrame(step);
+ if(manual!==null){setScrub(page,manual);render(manual);return}
+ if(p1ReducedMotion()){setScrub(page,1);render(1);return}
+ let began=null;function step(time){if(token!==lessonToken)return;if(began===null)began=time;
+ const t=Math.min(1,(time-began)/duration),smooth=t*t*(3-2*t);
+ setScrub(page,smooth);render(smooth);
+ if(t<1)lessonFrame=requestAnimationFrame(step);else lessonFrame=null}
+ setScrub(page,0);render(0);lessonFrame=requestAnimationFrame(step);
 }
 function boardMoving(id,arrows,guide=[]){
  graph(id,arrows);
  if(guide.length)$ (id).innerHTML+='<g clip-path="url(#boardclip)">'+guide.map(x=>p1Guide(x[0],x[1])).join('')+'</g>';
 }
-function twoStage(render,duration=2300){
- lessonAnimate(t=>{const first=Math.min(1,t*2),second=Math.max(0,Math.min(1,t*2-1));render(first,second,t)},duration);
+function twoStage(render,duration=2300,manual=null,page=0){
+ lessonAnimate(t=>{const first=Math.min(1,t*2),second=Math.max(0,Math.min(1,t*2-1));render(first,second,t)},duration,manual,page);
 }
 
 let p1Phase='initial',p1Frame=null,p1Started=null;
 const p1Duration=1500;
+let p1ScrubDirection='forward';
 const p1ReducedMotion=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const p1Coords=v=>'('+v.map(n=>String(+n.toFixed(2))).join(', ')+')';
 function p1Cancel(){if(p1Frame!==null){cancelAnimationFrame(p1Frame);p1Frame=null}p1Started=null}
@@ -113,12 +115,17 @@ function p1(){
  const msg={initial:'Select Apply A to move the vector.',forward:'Applying A: blue dotted guide marks the starting vector.',atOutput:'Arrived: Av = '+vec(w)+'. The original vector remains dotted.',undo:'Undoing A: orange dotted guide marks the transformed vector.',recovered:'Recovered: A⁻¹(Av) = '+vec(v)+'. Original vector is solid blue.'};
  $('p1answer').textContent=msg[p1Phase];p1Draw();
 }
-function p1Reset(){p1Cancel();p1Phase='initial';p1()}
+function p1Reset(){p1Cancel();p1Phase='initial';setScrub(1,0);p1()}
+function scrubP1(t){p1Cancel();const {M,v}=fields(1),w=apply(M,v),I=inverse(M);
+ const undo=p1ScrubDirection==='undo';if(undo&&!I){$('p1answer').textContent='No inverse exists.';return}
+ p1Phase=undo?'undo':'forward';const from=undo?w:v,to=undo?apply(I,w):w,p=mixPoint(from,to,t);
+ p1Draw(p);$('p1answer').textContent=(undo?'Recovering ':'Transforming ')+p1Coords(p);
+}
 function p1Animate(direction){
  const {M,v}=fields(1),w=apply(M,v),inv=inverse(M);
  p1Cancel();
  if(direction==='undo'&&!inv){p1Phase='atOutput';p1Draw(w);$('p1answer').textContent='No inverse: this transformation loses information, so the output has no unique original.';return}
- const back=direction==='undo';
+ const back=direction==='undo';p1ScrubDirection=direction;setScrub(1,0);
  p1Phase=back?'undo':'forward';
  const start=back?w:v,end=back?apply(inv,w):w;
  $('p1answer').textContent=back?'Returning: orange transformed vector stays dotted; the original becomes solid.':'Applying A: the original blue vector remains dotted.';
@@ -127,7 +134,7 @@ function p1Animate(direction){
  let began=null;
  function tick(time){
   if(began===null)began=time;
-  const t=Math.min(1,(time-began)/p1Duration);
+  const t=Math.min(1,(time-began)/p1Duration);setScrub(1,t);
   const smooth=t*t*(3-2*t);
   const current=[start[0]+(end[0]-start[0])*smooth,start[1]+(end[1]-start[1])*smooth];
   p1Draw(current);
@@ -137,7 +144,7 @@ function p1Animate(direction){
  p1Frame=requestAnimationFrame(tick);
 }
 
-function animateP2(){
+function animateP2(manual=null){
  const M=presets[$('p2preset').value].M;
  const u=[Number($('p2x1').value)||0,Number($('p2y1').value)||0],v=[Number($('p2x2').value)||0,Number($('p2y2').value)||0];
  const a=apply(M,u),b=apply(M,v);
@@ -145,14 +152,14 @@ function animateP2(){
    graph('g2',[[mixPoint(u,a,t),'#d07b27','moving 1'],[mixPoint(v,b,t),'#8545c5','moving 2',10]]);
    $('g2').innerHTML+='<g clip-path="url(#boardclip)">'+p1Guide(u,'#1479b9')+p1Guide(v,'#2c9c7c')+'</g>';
    $('p2motion').textContent='Moving output 1 '+p1Coords(mixPoint(u,a,t))+'; moving output 2 '+p1Coords(mixPoint(v,b,t))+(t===1?' · Compare their destinations.':'');
- });
+ },1400,manual,2);
 }
 function p2(){const M=presets[$('p2preset').value].M,u=[Number($('p2x1').value)||0,Number($('p2y1').value)||0],v=[Number($('p2x2').value)||0,Number($('p2y2').value)||0],w=apply(M,u),z=apply(M,v),distinct=u.some((k,i)=>Math.abs(k-v[i])>1e-9),same=w.every((k,i)=>Math.abs(k-z[i])<1e-9);
 $('p2status').textContent='Input 1 '+vec(u)+' → '+vec(w)+'; Input 2 '+vec(v)+' → '+vec(z)+(distinct&&same?' · Two different inputs became one output.':'');
 graph('g2',[[u,'#1479b9','v₁'],[v,'#2c9c7c','v₂'],[w,'#d07b27','Av₁'],[z,'#8545c5','Av₂',12]])}
 
 
-function animateDet(){
+function animateDet(manual=null){
  const M=['detA','detB','detC','detD'].map(id=>Number($(id).value)||0);
  const I=[1,0,0,1];
  lessonAnimate(t=>{
@@ -163,7 +170,7 @@ function animateDet(){
    const shape=Math.abs(k)>1e-8?'<polygon points="'+trans.map(v=>P(...v)).join(' ')+'" fill="#8545c5" fill-opacity=".25" stroke="#8545c5" stroke-width="3"/>':'<polyline points="'+trans.map(v=>P(...v)).join(' ')+' '+P(0,0)+'" fill="none" stroke="#8545c5" stroke-width="4"/>';
    $('detGraph').innerHTML+='<g clip-path="url(#boardclip)">'+guide+shape+arrow([a,c],'#d07b27','c₁')+arrow([b,d],'#2c9c7c','c₂',10)+'</g>';
    $('detMotion').textContent='During motion: det = '+fmt(k)+'; area = '+fmt(Math.abs(k))+' square units.'+(t===1?' Final matrix reached.':'');
- },1700);
+ },1700,manual,3);
 }
 function detLab(){
  const M=['detA','detB','detC','detD'].map(id=>Number($(id).value)||0),[a,b,c,d]=M,k=det(M);
@@ -181,13 +188,14 @@ function detLab(){
 }
 function detSet(M,preset){stopLessonMotion();['detA','detB','detC','detD'].forEach((id,i)=>$(id).value=M[i]);$('detPreset').value=preset||'custom';detLab()}
 $('detPreset').onchange=()=>{const key=$('detPreset').value;if(key==='dependent')detSet([2,4,1,2],key);else if(presets[key])detSet(presets[key].M,key)};
-$('detAnimate').onclick=animateDet;
+$('scrub3').oninput=()=>animateDet(Number($('scrub3').value)/100);
+$('detAnimate').onclick=()=>animateDet();
 for(const id of ['detA','detB','detC','detD'])$(id).addEventListener('input',()=>{stopLessonMotion();$('detPreset').value='custom';detLab()});
 $('detParallel').onclick=()=>{const a=Number($('detA').value)||0,c=Number($('detC').value)||0;if(Math.abs(a)+Math.abs(c)<1e-9)detSet([1,2,0,0]);else detSet([a,2*a,c,2*c])};
 $('detIndependent').onclick=()=>detSet([2,0,0,1],'stretch');
 
 
-function animateP3(){
+function animateP3(manual=null){
  const {M,v}=fields(3),w=apply(M,v),I=inverse(M);
  if(!I){$('p3motion').textContent='No inverse exists. Choose a nonzero-determinant matrix to animate the return.';return}
  revealed=true;$('p3inverse').hidden=false;$('p3chain').hidden=false;p3();
@@ -196,7 +204,7 @@ function animateP3(){
   graph('g3',[[moving,color,t<=.5?'Av moving':'A⁻¹ moving']]);
   $('g3').innerHTML+='<g clip-path="url(#boardclip)">'+p1Guide(v,'#1479b9')+(t>.5?p1Guide(w,'#d07b27'):'')+'</g>';
   $('p3motion').textContent=(t<=.5?'Apply A: ':'Apply A⁻¹: ')+p1Coords(moving)+(t===1?' · Back to the input.':'');
- });
+ },2300,manual,4);
 }
 function p3(){const {M,v}=fields(3),w=apply(M,v),I=inverse(M);$('p3mat').innerHTML='A = '+matrix(M);$('p3det').textContent='det(A) = '+fmt(det(M))+(I?' (nonzero: reversible)':' (zero: not invertible)');$('p3inverse').innerHTML=I?'A⁻¹ = '+matrix(I):'No inverse matrix exists: this transformation loses information.';$('p3chain').textContent=I?'v '+vec(v)+' → Av '+vec(w)+' → A⁻¹(Av) '+vec(apply(I,w)):'Different inputs may have the same output.';graph('g3',[[v,'#1479b9','v'],[w,'#d07b27','Av'],...(revealed&&I?[[apply(I,w),'#8545c5','back',12]]:[])])}
 const views={
@@ -208,39 +216,39 @@ mapping:['One-to-one and onto','For a 2×2 linear map, invertibility means every
 matrix:['Identity and determinant','The inverse matrix satisfies A⁻¹A = AA⁻¹ = I. In two dimensions, det(A) ≠ 0 exactly when an inverse exists.','A⁻¹A = I','What does zero determinant indicate?','The transformed unit square has zero area and independent directions have collapsed.']
 };
 
-function animateP4(){
+function animateP4(manual=null){
  const {M,v}=fields(4),w=apply(M,v),I=inverse(M);
  const directionText={geometric:'Moving through the plane',algebraic:'Coordinates changing',columns:'Weighted column sum',basis:'Images of the basis vectors',mapping:'Forward and inverse mappings',matrix:'A then A⁻¹'};
  if(!I){
-  lessonAnimate(t=>{const q=mixPoint(v,w,t);graph('g4',[[q,'#d07b27','Av']]);$('g4').innerHTML+='<g clip-path="url(#boardclip)">'+p1Guide(v,'#1479b9')+'</g>';$('p4motion').textContent=directionText[view]+': '+p1Coords(q)+' · No inverse for this matrix.'});
+  lessonAnimate(t=>{const q=mixPoint(v,w,t);graph('g4',[[q,'#d07b27','Av']]);$('g4').innerHTML+='<g clip-path="url(#boardclip)">'+p1Guide(v,'#1479b9')+'</g>';$('p4motion').textContent=directionText[view]+': '+p1Coords(q)+' · No inverse for this matrix.'},1400,manual,5);
  }else twoStage((fwd,back,t)=>{
   const q=t<=.5?mixPoint(v,w,fwd):mixPoint(w,v,back);
   graph('g4',[[q,t<=.5?'#d07b27':'#8545c5',t<=.5?'Av':'recovered']]);
   $('g4').innerHTML+='<g clip-path="url(#boardclip)">'+p1Guide(v,'#1479b9')+(t>.5?p1Guide(w,'#d07b27'):'')+'</g>';
   $('p4motion').textContent=directionText[view]+': current '+p1Coords(q)+(t===1?' · A⁻¹Av = v.':'');
- });
+ },2300,manual,5);
 }
 function p4(){const {M,v}=fields(4),w=apply(M,v),I=inverse(M),data=views[view];$('viewtitle').textContent=data[0];$('viewtext').textContent=data[1];$('viewexample').textContent=data[2];$('viewquestion').textContent=data[3];$('viewanswer').textContent=data[4];document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));graph('g4',[[v,'#1479b9','v'],[w,'#d07b27','Av'],...(I?[[apply(I,w),'#8545c5','A⁻¹Av',10]]:[])])}
 let p5GraphMode='A',p5FlattenShown=false;
 function bInputs(){return [[Number($('b1x').value)||0,Number($('b1y').value)||0],[Number($('b2x').value)||0,Number($('b2y').value)||0]]}
 
-function animateP5A(){
+function animateP5A(manual=null){
  p5GraphMode='A';p5();
  const u=[Number($('qx').value)||0,Number($('qy').value)||0],w=[2*u[0],u[1]];
  lessonAnimate(t=>{
   graph('g5',[[[6,3],'#8545c5','target'],[mixPoint(u,w,t),'#d07b27','moving Av']]);
   $('g5').innerHTML+='<g clip-path="url(#boardclip)">'+p1Guide(u,'#1479b9')+'</g>';
   $('p5motion').textContent='Your predicted input '+p1Coords(u)+' → moving output '+p1Coords(mixPoint(u,w,t))+(t===1?' · Compare to the target (6,3).':'');
- });
+ },1400,manual,6);
 }
-function animateP5B(){
+function animateP5B(manual=null){
  p5GraphMode='B';p5FlattenShown=true;p5();
  const [u,v]=bInputs(),a=[u[0],0],b=[v[0],0];
  lessonAnimate(t=>{
   graph('g5',[[mixPoint(u,a,t),'#d07b27','output 1'],[mixPoint(v,b,t),'#8545c5','output 2',10]]);
   $('g5').innerHTML+='<g clip-path="url(#boardclip)">'+p1Guide(u,'#1479b9')+p1Guide(v,'#2c9c7c')+'</g>';
   $('p5motion').textContent='Flattening: output 1 '+p1Coords(mixPoint(u,a,t))+'; output 2 '+p1Coords(mixPoint(v,b,t))+(t===1?' · Can you recover a unique input?':'');
- });
+ },1400,manual,6);
 }
 function p5(){
  $('viewA').setAttribute('aria-pressed',String(p5GraphMode==='A'));$('viewB').setAttribute('aria-pressed',String(p5GraphMode==='B'));
@@ -259,36 +267,45 @@ function p5(){
  }
 }
 
-function animateP6(){
- const v=[2,1],w=[4,1];
+function p6Values(){const v=[Number($('p6x').value)||0,Number($('p6y').value)||0],scale=Number($('p6scale').value)||0;return {v,w:[scale*v[0],v[1]],scale}}
+function animateP6(manual=null){
+ const {v,w,scale}=p6Values();
+ if(scale===0){$('p6motion').textContent='Scale 0 collapses a direction: no inverse exists.';return}
  twoStage((out,back,t)=>{
   const m=t<=.5?mixPoint(v,w,out):mixPoint(w,v,back);
   graph('g6',[[m,t<=.5?'#d07b27':'#1479b9',t<=.5?'Av':'v restored']]);
   $('g6').innerHTML+='<g clip-path="url(#boardclip)">'+p1Guide(v,'#1479b9')+(t>.5?p1Guide(w,'#d07b27'):'')+'</g>';
-  $('p6motion').textContent=(t<=.5?'A moves the vector to ':'A⁻¹ recovers the input at ')+p1Coords(m)+(t===1?' · Return complete.':'');
- });
+  $('p6motion').textContent='A = diag('+fmt(scale)+',1): '+(t<=.5?'forward ':'inverse ')+p1Coords(m)+(t===1?' · Back to input.':'');
+ },2300,manual,7);
 }
-function p6(){graph('g6',[[[2,1],'#1479b9','v'],[[4,1],'#d07b27','Av'],[[2,1],'#8545c5','back',12]])}
+function p6(){const {v,w,scale}=p6Values();graph('g6',[[v,'#1479b9','v'],[w,'#d07b27','Av',8]]);$('p6motion').textContent='Input '+p1Coords(v)+', stretch '+fmt(scale)+', output '+p1Coords(w)+'.';}
 for(let i=1;i<=4;i++){const ids=i===2?['preset','x1','y1','x2','y2']:['preset','x','y'];for(const k of ids){const el=$('p'+i+k);if(el)el.addEventListener('input',()=>{if(i===1){p1Reset()}if(i===2){stopLessonMotion();p2()}if(i===3){stopLessonMotion();revealed=false;$('p3inverse').hidden=true;$('p3chain').hidden=true;p3()}if(i===4){stopLessonMotion();p4()}})}}
+$('scrub1').oninput=()=>scrubP1(Number($('scrub1').value)/100);
 $('p1forward').onclick=()=>p1Animate('forward');
 $('p1back').onclick=()=>p1Animate('undo');
-$('p2animate').onclick=animateP2;
+$('scrub2').oninput=()=>animateP2(Number($('scrub2').value)/100);
+$('p2animate').onclick=()=>animateP2();
 $('p2collapse').onclick=()=>{stopLessonMotion();$('p2preset').value='flatten';$('p2x1').value=1;$('p2y1').value=1;$('p2x2').value=1;$('p2y2').value=-2;p2()};
-$('p3animate').onclick=animateP3;
+$('scrub4').oninput=()=>animateP3(Number($('scrub4').value)/100);
+$('p3animate').onclick=()=>animateP3();
 $('p3reveal').onclick=()=>{revealed=true;$('p3inverse').hidden=false;$('p3chain').hidden=false;p3()};
-$('p4animate').onclick=animateP4;
+$('scrub5').oninput=()=>animateP4(Number($('scrub5').value)/100);
+$('p4animate').onclick=()=>animateP4();
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{stopLessonMotion();view=b.dataset.view;$('viewanswer').hidden=true;p4()});
 $('viewreason').onclick=()=>$('viewanswer').hidden=!$('viewanswer').hidden;
-$('p5animateA').onclick=animateP5A;
+$('scrub6').oninput=()=>{const t=Number($('scrub6').value)/100;if(p5GraphMode==='A')animateP5A(t);else animateP5B(t)};
+$('p5animateA').onclick=()=>animateP5A();
 for(const id of ['qx','qy'])$(id).addEventListener('input',()=>{stopLessonMotion();success=false;p5GraphMode='A';p5()});
 for(const id of ['b1x','b1y','b2x','b2y'])$(id).addEventListener('input',()=>{stopLessonMotion();p5GraphMode='B';p5FlattenShown=false;p5()});
 $('viewA').onclick=()=>{stopLessonMotion();p5GraphMode='A';p5()};
 $('viewB').onclick=()=>{stopLessonMotion();p5GraphMode='B';p5()};
-$('flattenTest').onclick=animateP5B;
+$('flattenTest').onclick=()=>animateP5B();
 $('check').onclick=()=>{stopLessonMotion();const ok=$('qx').value!==''&&$('qy').value!==''&&Number($('qx').value)===3&&Number($('qy').value)===3;success=ok;$('feedback').textContent=ok?'Correct. (3,3) produces (6,3), so A⁻¹(6,3)=(3,3).':'Not quite. The horizontal output is twice the input; the vertical output is unchanged.';$('feedback').className='answer '+(ok?'good':'bad');p5()};
 $('uniqueNo').onclick=()=>{$('uniqueFeedback').textContent='Correct. Every (a,0) has infinitely many preimages (a,y).';$('uniqueFeedback').className='answer good';p5GraphMode='B';p5()};
 $('uniqueYes').onclick=()=>{$('uniqueFeedback').textContent='Apply flattening to the two vectors above. Can two different starting points reach one output?';$('uniqueFeedback').className='answer bad';p5GraphMode='B';p5()};
-$('p6animate').onclick=animateP6;
+$('scrub7').oninput=()=>animateP6(Number($('scrub7').value)/100);
+for(const id of ['p6x','p6y','p6scale'])$(id).addEventListener('input',()=>{stopLessonMotion();setScrub(7,0);p6()});
+$('p6animate').onclick=()=>animateP6();
 $('save').onclick=()=>{try{localStorage.setItem('chunklab-V12',JSON.stringify({notes:$('notes').value}));$('saved').textContent='Saved locally.'}catch{$('saved').textContent='Browser storage unavailable. Please copy your notes.'}};
 try{$('notes').value=JSON.parse(localStorage.getItem('chunklab-V12')||'{}').notes||''}catch{}
 const pages=[...document.querySelectorAll('main > section.panel')],dots=$('dots');let page=0;
