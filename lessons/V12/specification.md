@@ -31,3 +31,16 @@ Challenge B now has its own two vector-input pairs, an Apply flattening action, 
 - Added a self-contained determinant laboratory between information loss and constructing the inverse. Its editable a, b, c, d controls calculate ad−bc live and show the original unit square and its transformed parallelogram/line/point on the right.
 - Added a dependent-column preset A = [2 4; 1 2] with det = 0 and an explanation that A(1,0) = A(−1,1) = (2,1), contrasting an invertible stretch matrix with det = 2.
 - There are now seven navigable section pages, with existing exercises, storage, and course navigation preserved. Still a draft pending learner review.
+
+## Motion across all pages (November 10, 2026)
+
+All seven sections now have meaningful, button-triggered animations instead of just static outcomes:
+- Page 1: input moves forward and back, with dotted reference arrows and live coordinates (accepted as working visually in learner feedback).
+- Page 2: two different inputs animate toward their transformed outputs; a flattening example makes the outputs converge.
+- Page 3: the unit square continuously morphs into the matrix image; determinant and area update during the deformation.
+- Page 4: the vector first moves under A, then returns under A⁻¹, with live coordinates.
+- Page 5: a single forward-and-back replay uses the current representation, displaying current coordinates.
+- Page 6: independent challenge-specific animations let the student test a proposed input or flatten two inputs without leaving the page.
+- Page 7: a compact replay provides a final retrieval demonstration of an invertible transformation and its inverse.
+
+Animation triggers do not rely on controls from other pages. Editing an input or changing pages stops in-progress animations. Reduced-motion preferences skip motion. All existing note storage keys are unchanged. Layout is pending learner visual review.
