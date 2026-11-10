@@ -24,3 +24,10 @@ Six independent navigable pages, numbered page buttons, Previous/Next, Course ho
 ## Page 5 self-contained challenge revision (November 10)
 
 Challenge B now has its own two vector-input pairs, an Apply flattening action, two live output descriptions, and a Graph B view showing the input and output arrows. Graph A remains available to preserve the independent Challenge A target exercise. No back-navigation to Page 2 is required.
+
+## November 10 review fixes: question and determinant bridge
+
+- Challenge B's Yes/No controls now answer an explicitly yes-or-no question: can every flattened output be traced back to exactly one input? The experiment and question remain on the same page.
+- Added a self-contained determinant laboratory between information loss and constructing the inverse. Its editable a, b, c, d controls calculate ad−bc live and show the original unit square and its transformed parallelogram/line/point on the right.
+- Added a dependent-column preset A = [2 4; 1 2] with det = 0 and an explanation that A(1,0) = A(−1,1) = (2,1), contrasting an invertible stretch matrix with det = 2.
+- There are now seven navigable section pages, with existing exercises, storage, and course navigation preserved. Still a draft pending learner review.
