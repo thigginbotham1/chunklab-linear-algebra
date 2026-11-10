@@ -1,6 +1,6 @@
 # V11 · Composition of Linear Transformations
 
-Status: draft, pending learner review.
+Status: accepted November 9, 2026.
 
 ## Learning aims
 
@@ -17,8 +17,8 @@ Right-side graphs beside instructions; short, independent screen sections; numer
 
 ## Publication
 
-Draft in main for desktop-launcher review, per docs/DEVELOPMENT.md; do not mark accepted until approved.
+Accepted in main after learner review; preserve page layout, interactions, and browser-storage key.
 
 ## Page-based layout revision (November 9)
 
-Each of six sections is a separate navigable page, with Previous/Next and direct page selection. Pages 2, 3 and 4 have independent local A/B and vector-input controls. The combined-matrix exercise no longer directs a student to use Section 1. Desktop layout aims to show the whole active page at once; very small displays or enlarged text may still need scrolling. Await user visual review.
+Each of six sections is a separate navigable page, with Previous/Next and direct page selection. Pages 2, 3 and 4 have independent local A/B and vector-input controls. The combined-matrix exercise no longer directs a student to use Section 1. Desktop layout aims to show the whole active page at once; very small displays or enlarged text may still need scrolling. Learner approved the page-based layout.
