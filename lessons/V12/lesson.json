@@ -1,0 +1,23 @@
+{
+  "id": "V12",
+  "title": "Inverse Transformations",
+  "status": "draft",
+  "group": "Transformations and Matrices",
+  "prerequisites": [
+    "V07",
+    "V08",
+    "V09",
+    "V10",
+    "V11"
+  ],
+  "representations": [
+    "geometric",
+    "algebraic",
+    "columns",
+    "basis",
+    "mapping",
+    "matrix"
+  ],
+  "version": "2026-11-10",
+  "storage_key": "chunklab-V12"
+}
