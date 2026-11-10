@@ -1,7 +1,7 @@
 {
   "id": "V12",
   "title": "Inverse Transformations",
-  "status": "draft",
+  "status": "accepted",
   "group": "Transformations and Matrices",
   "prerequisites": [
     "V07",
@@ -19,5 +19,6 @@
     "matrix"
   ],
   "version": "2026-11-10",
-  "storage_key": "chunklab-V12"
+  "storage_key": "chunklab-V12",
+  "accepted_on": "2026-11-10"
 }
