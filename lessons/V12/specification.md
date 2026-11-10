@@ -44,3 +44,7 @@ All seven sections now have meaningful, button-triggered animations instead of j
 - Page 7: a compact replay provides a final retrieval demonstration of an invertible transformation and its inverse.
 
 Animation triggers do not rely on controls from other pages. Editing an input or changing pages stops in-progress animations. Reduced-motion preferences skip motion. All existing note storage keys are unchanged. Learner accepted the final animated seven-page layout November 10, 2026.
+
+## Hands-on animation refinement (November 10, 2026; awaiting review)
+
+Following user feedback that every animation must be interactive, each of the seven pages now has an independently manipulable motion-progress slider. Dragging updates the graph and its corresponding numerical state immediately; the existing replay buttons remain optional. Page 7 also supports changing the original input and horizontal stretch factor rather than replaying a fixed example. These interaction changes are a revision to the already accepted V12 lesson, and await a new visual review without changing the underlying accepted content or the browser storage key.
