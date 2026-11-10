@@ -20,3 +20,7 @@ Six independent navigable pages, numbered page buttons, Previous/Next, Course ho
 - Animation honors reduced-motion preferences. Repeated clicks and input changes cancel the previous animation safely.
 - Singular transforms do not offer a false inverse; Undo explains the information loss.
 - Only page 1 functionality is modified. Draft remains unaccepted pending visual learner review.
+
+## Page 5 self-contained challenge revision (November 10)
+
+Challenge B now has its own two vector-input pairs, an Apply flattening action, two live output descriptions, and a Graph B view showing the input and output arrows. Graph A remains available to preserve the independent Challenge A target exercise. No back-navigation to Page 2 is required.
