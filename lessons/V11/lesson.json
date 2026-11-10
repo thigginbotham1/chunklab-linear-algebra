@@ -1,7 +1,7 @@
 {
   "id": "V11",
   "title": "Composition of Linear Transformations",
-  "status": "draft",
+  "status": "accepted",
   "prerequisites": [
     "V09",
     "V10"
@@ -15,5 +15,6 @@
     "matrix"
   ],
   "version": "2026-11-07",
-  "storage_key": "chunklab-V11-draft"
+  "storage_key": "chunklab-V11-draft",
+  "accepted_on": "2026-11-09"
 }
