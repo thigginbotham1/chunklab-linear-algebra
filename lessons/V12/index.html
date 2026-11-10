@@ -10,10 +10,10 @@
 <main class="wrap">
 <section class="panel"><h2>1 · Experience: travel out and find the way back</h2><div class="two"><div><p>A matrix <strong>A</strong> moves the blue input vector to an orange output. Can a second rule bring the orange vector back to exactly the blue starting point?</p>
 <div class="controls"><label>Transformation <select id="p1preset"></select></label><label>x <input id="p1x" type="number" value="2" step=".5"></label><label>y <input id="p1y" type="number" value="1" step=".5"></label></div>
-<div class="mini"><strong>Three different objects</strong><p id="p1matrix"></p><p id="p1out" class="formula"></p><p class="note">The matrix is a rule. The vector is an input. The output is a new vector, not the matrix.</p></div>
+<div class="mini"><strong>Three different objects</strong><p id="p1matrix"></p><p id="p1out" class="formula" aria-live="off"></p><p id="p1moving" class="formula readout" aria-live="off"></p><p class="note">The matrix is a rule. The vector is an input. The output is a new vector, not the matrix.</p></div>
 <p><strong>Predict:</strong> Can you get the input back from the output if no information was lost?</p>
 <div class="controls"><button id="p1forward" class="btn" aria-pressed="true">1 · Apply A</button><button id="p1back" class="btn">2 · Undo A</button></div><p id="p1answer" class="readout" aria-live="polite"></p><details><summary>Why is the reverse called an inverse?</summary><p>The inverse transformation is a rule which sends each output back to the input that produced it. It works for every input when A is invertible, not just for one chosen arrow.</p></details>
-</div><div class="viz"><strong>Start → output → recovered start</strong><svg id="g1" viewBox="0 0 460 360" role="img" aria-label="Coordinate grid with original vector, transformed vector and recovered input"></svg><div class="legend"><span><i class="swatch" style="background:#1479b9"></i>Input v</span><span><i class="swatch" style="background:#d07b27"></i>Output Av</span><span><i class="swatch" style="background:#8545c5"></i>Recovered v</span></div></div></div></section>
+</div><div class="viz"><strong>Start → output → recovered start</strong><svg id="g1" viewBox="0 0 460 360" role="img" aria-label="Coordinate grid with original vector, transformed vector and recovered input"></svg><div class="legend"><span><i class="swatch" style="background:#1479b9"></i>Input v</span><span><i class="swatch" style="background:#d07b27"></i>Output Av</span><span><i class="swatch" style="background:#1479b9"></i>Recovered v (solid blue)</span></div></div></div></section>
 <section class="panel"><h2>2 · Discover: when can reversal fail?</h2><div class="two"><div><p>Some transformations stretch, rotate, or shear the plane without losing directions. Others flatten the plane onto a line, making several different inputs share one output.</p>
 <div class="controls"><label>Transformation <select id="p2preset"></select></label></div><p><strong>Compare two distinct input vectors</strong> under the same matrix. Their orange output arrows may coincide.</p>
 <div class="controls"><label>First x <input id="p2x1" type="number" value="1" step=".5"></label><label>First y <input id="p2y1" type="number" value="1" step=".5"></label><label>Second x <input id="p2x2" type="number" value="1" step=".5"></label><label>Second y <input id="p2y2" type="number" value="-2" step=".5"></label></div>
@@ -49,9 +49,58 @@ for(let i=1;i<=4;i++){const s=$('p'+i+'preset');Object.entries(presets).forEach(
 const boards=['g1','g2','g3','g4','g5','g6'];
 function arrow(v,col,label,offset=0){const ox=230,oy=181,k=29,ex=ox+v[0]*k,ey=oy-v[1]*k,len=Math.hypot(ex-ox,ey-oy);if(len<.1)return '<circle cx="'+ox+'" cy="'+oy+'" r="5" fill="'+col+'"/>';const ux=(ex-ox)/len,uy=(ey-oy)/len,nx=-uy,ny=ux;return '<line x1="'+ox+'" y1="'+oy+'" x2="'+ex+'" y2="'+ey+'" stroke="'+col+'" stroke-width="3.4"'+(offset?' stroke-dasharray="6 3"':'')+'/><polygon fill="'+col+'" points="'+ex+','+ey+' '+(ex-10*ux+5*nx)+','+(ey-10*uy+5*ny)+' '+(ex-10*ux-5*nx)+','+(ey-10*uy-5*ny)+'"/><text x="'+(ex+7+offset)+'" y="'+(ey-6-offset)+'" fill="'+col+'" font-size="13" font-weight="700">'+label+'</text>'}
 function graph(id,arrows){let s='<defs><clipPath id="boardclip"><rect x="18" y="12" width="424" height="335"/></clipPath></defs>';for(let i=-7;i<=7;i++){const x=230+i*29,y=181+i*29;s+='<line x1="'+x+'" y1="12" x2="'+x+'" y2="347" stroke="#e3ebf2"/><line x1="18" y1="'+y+'" x2="442" y2="'+y+'" stroke="#e3ebf2"/>';if(i!==0&&i%2===0){s+='<text x="'+(x-6)+'" y="195" font-size="10" fill="#62788c">'+i+'</text><text x="212" y="'+(y+3)+'" font-size="10" fill="#62788c">'+(-i)+'</text>'}}s+='<line x1="18" y1="181" x2="442" y2="181" stroke="#7e91a3"/><line x1="230" y1="12" x2="230" y2="347" stroke="#7e91a3"/><g clip-path="url(#boardclip)">'+arrows.map(a=>arrow(...a)).join('')+'</g>' ;$(id).innerHTML=s}
-let back=false,revealed=false,view='geometric',p1Mode='forward',success=false;
+let revealed=false,view='geometric',success=false;
 const fields=(n)=>({M:presets[$('p'+n+'preset').value].M,v:[Number($('p'+n+'x').value)||0,Number($('p'+n+'y').value)||0]});
-function p1(){const {M,v}=fields(1),w=apply(M,v),inv=inverse(M);$('p1matrix').innerHTML='A = '+matrix(M);$('p1out').textContent='v = '+vec(v)+' → Av = '+vec(w);$('p1answer').textContent=back?(inv?'Recovered: A⁻¹(Av) = '+vec(apply(inv,w)):'No inverse exists for this matrix.'):'Apply A to see the orange output. Predict how to return.';graph('g1',[[v,'#1479b9','v'],[w,'#d07b27','Av'],...(back&&inv?[[apply(inv,w),'#8545c5','recovered',12]]:[])])}
+
+let p1Phase='initial',p1Frame=null,p1Started=null;
+const p1Duration=1500;
+const p1ReducedMotion=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const p1Coords=v=>'('+v.map(n=>String(+n.toFixed(2))).join(', ')+')';
+function p1Cancel(){if(p1Frame!==null){cancelAnimationFrame(p1Frame);p1Frame=null}p1Started=null}
+function p1Guide(v,color){const x=230+v[0]*29,y=181-v[1]*29;return '<line x1="230" y1="181" x2="'+x+'" y2="'+y+'" stroke="'+color+'" stroke-width="2.8" stroke-dasharray="6 5" opacity=".9"/><circle cx="'+x+'" cy="'+y+'" r="3" fill="'+color+'"/>'}
+function p1Draw(moving){
+ const {M,v}=fields(1),w=apply(M,v),ret=p1Phase==='undo'||p1Phase==='recovered';
+ graph('g1',[]);
+ let shapes;
+ if(p1Phase==='initial')shapes=arrow(v,'#1479b9','v');
+ else if(ret)shapes=p1Guide(w,'#d07b27')+arrow(moving||v,'#1479b9',p1Phase==='recovered'?'v restored':'moving v');
+ else shapes=p1Guide(v,'#1479b9')+arrow(moving||w,'#d07b27',p1Phase==='atOutput'?'Av':'moving Av');
+ $('g1').innerHTML+='<g clip-path="url(#boardclip)">'+shapes+'</g>';
+ const at=moving||(p1Phase==='initial'||ret?v:w);
+ $('p1moving').textContent=(p1Phase==='initial'?'Original coordinates: ':ret?'Recovering coordinates: ':'Transforming coordinates: ')+p1Coords(at);
+ $('p1forward').setAttribute('aria-pressed',String(p1Phase==='forward'||p1Phase==='atOutput'));
+ $('p1back').setAttribute('aria-pressed',String(ret));
+}
+function p1(){
+ const {M,v}=fields(1),w=apply(M,v);
+ $('p1matrix').innerHTML='A = '+matrix(M);
+ $('p1out').textContent='Original v = '+vec(v)+'; target Av = '+vec(w);
+ const msg={initial:'Select Apply A to move the vector.',forward:'Applying A: blue dotted guide marks the starting vector.',atOutput:'Arrived: Av = '+vec(w)+'. The original vector remains dotted.',undo:'Undoing A: orange dotted guide marks the transformed vector.',recovered:'Recovered: A⁻¹(Av) = '+vec(v)+'. Original vector is solid blue.'};
+ $('p1answer').textContent=msg[p1Phase];p1Draw();
+}
+function p1Reset(){p1Cancel();p1Phase='initial';p1()}
+function p1Animate(direction){
+ const {M,v}=fields(1),w=apply(M,v),inv=inverse(M);
+ p1Cancel();
+ if(direction==='undo'&&!inv){p1Phase='atOutput';p1Draw(w);$('p1answer').textContent='No inverse: this transformation loses information, so the output has no unique original.';return}
+ const back=direction==='undo';
+ p1Phase=back?'undo':'forward';
+ const start=back?w:v,end=back?apply(inv,w):w;
+ $('p1answer').textContent=back?'Returning: orange transformed vector stays dotted; the original becomes solid.':'Applying A: the original blue vector remains dotted.';
+ if(p1ReducedMotion()){p1Phase=back?'recovered':'atOutput';p1();return}
+ p1Draw(start);
+ let began=null;
+ function tick(time){
+  if(began===null)began=time;
+  const t=Math.min(1,(time-began)/p1Duration);
+  const smooth=t*t*(3-2*t);
+  const current=[start[0]+(end[0]-start[0])*smooth,start[1]+(end[1]-start[1])*smooth];
+  p1Draw(current);
+  if(t<1)p1Frame=requestAnimationFrame(tick);
+  else {p1Frame=null;p1Phase=back?'recovered':'atOutput';p1()}
+ }
+ p1Frame=requestAnimationFrame(tick);
+}
 function p2(){const M=presets[$('p2preset').value].M,u=[Number($('p2x1').value)||0,Number($('p2y1').value)||0],v=[Number($('p2x2').value)||0,Number($('p2y2').value)||0],w=apply(M,u),z=apply(M,v),distinct=u.some((k,i)=>Math.abs(k-v[i])>1e-9),same=w.every((k,i)=>Math.abs(k-z[i])<1e-9);
 $('p2status').textContent='Input 1 '+vec(u)+' → '+vec(w)+'; Input 2 '+vec(v)+' → '+vec(z)+(distinct&&same?' · Two different inputs became one output.':'');
 graph('g2',[[u,'#1479b9','v₁'],[v,'#2c9c7c','v₂'],[w,'#d07b27','Av₁'],[z,'#8545c5','Av₂',12]])}
@@ -67,9 +116,9 @@ matrix:['Identity and determinant','The inverse matrix satisfies A⁻¹A = AA⁻
 function p4(){const {M,v}=fields(4),w=apply(M,v),I=inverse(M),data=views[view];$('viewtitle').textContent=data[0];$('viewtext').textContent=data[1];$('viewexample').textContent=data[2];$('viewquestion').textContent=data[3];$('viewanswer').textContent=data[4];document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===view)));graph('g4',[[v,'#1479b9','v'],[w,'#d07b27','Av'],...(I?[[apply(I,w),'#8545c5','A⁻¹Av',10]]:[])])}
 function p5(){const x=Number($('qx').value)||0,y=Number($('qy').value)||0;graph('g5',[[[6,3],'#d07b27','target'],[[x,y],'#1479b9','guess'],...(success?[[[3,3],'#8545c5','solution',12]]:[])]);$('challengeReadout').textContent='A transforms your proposed input '+vec([x,y])+' into '+vec([2*x,y])+'. Target: (6, 3).'}
 function p6(){graph('g6',[[[2,1],'#1479b9','v'],[[4,1],'#d07b27','Av'],[[2,1],'#8545c5','back',12]])}
-for(let i=1;i<=4;i++){const ids=i===2?['preset','x1','y1','x2','y2']:['preset','x','y'];for(const k of ids){const el=$('p'+i+k);if(el)el.addEventListener('input',()=>{if(i===1){back=false;p1()}if(i===2)p2();if(i===3){revealed=false;$('p3inverse').hidden=true;$('p3chain').hidden=true;p3()}if(i===4)p4()})}}
-$('p1forward').onclick=()=>{back=false;$('p1forward').setAttribute('aria-pressed','true');$('p1back').setAttribute('aria-pressed','false');p1()};
-$('p1back').onclick=()=>{back=true;$('p1forward').setAttribute('aria-pressed','false');$('p1back').setAttribute('aria-pressed','true');p1()};
+for(let i=1;i<=4;i++){const ids=i===2?['preset','x1','y1','x2','y2']:['preset','x','y'];for(const k of ids){const el=$('p'+i+k);if(el)el.addEventListener('input',()=>{if(i===1){p1Reset()}if(i===2)p2();if(i===3){revealed=false;$('p3inverse').hidden=true;$('p3chain').hidden=true;p3()}if(i===4)p4()})}}
+$('p1forward').onclick=()=>p1Animate('forward');
+$('p1back').onclick=()=>p1Animate('undo');
 $('p2collapse').onclick=()=>{$('p2preset').value='flatten';$('p2x1').value=1;$('p2y1').value=1;$('p2x2').value=1;$('p2y2').value=-2;p2()};
 $('p3reveal').onclick=()=>{revealed=true;$('p3inverse').hidden=false;$('p3chain').hidden=false;p3()};
 document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;$('viewanswer').hidden=true;p4()});
@@ -82,7 +131,7 @@ $('save').onclick=()=>{try{localStorage.setItem('chunklab-V12',JSON.stringify({n
 try{$('notes').value=JSON.parse(localStorage.getItem('chunklab-V12')||'{}').notes||''}catch{}
 const pages=[...document.querySelectorAll('main > section.panel')],dots=$('dots');let page=0;
 pages.forEach((section,i)=>{const b=document.createElement('button');b.className='btn';b.textContent=String(i+1);b.type='button';b.title=section.querySelector('h2').textContent;b.onclick=()=>show(i);dots.appendChild(b)});
-function show(i){page=Math.max(0,Math.min(i,pages.length-1));pages.forEach((p,k)=>{p.hidden=k!==page;p.classList.toggle('on',k===page)});[...dots.children].forEach((b,k)=>{b.classList.toggle('active',k===page);b.setAttribute('aria-current',k===page?'page':'false')});$('position').textContent='Page '+(page+1)+' of '+pages.length;$('previous').disabled=page===0;$('next').disabled=page===pages.length-1;window.scrollTo(0,0)}
+function show(i){if(i!==0)p1Cancel();page=Math.max(0,Math.min(i,pages.length-1));pages.forEach((p,k)=>{p.hidden=k!==page;p.classList.toggle('on',k===page)});[...dots.children].forEach((b,k)=>{b.classList.toggle('active',k===page);b.setAttribute('aria-current',k===page?'page':'false')});$('position').textContent='Page '+(page+1)+' of '+pages.length;$('previous').disabled=page===0;$('next').disabled=page===pages.length-1;window.scrollTo(0,0)}
 $('previous').onclick=()=>show(page-1);$('next').onclick=()=>show(page+1);
 const choose=$('choose');for(let i=1;i<=12;i++){const o=document.createElement('option');const k=String(i).padStart(2,'0');o.value='../V'+k+'/index.html';o.textContent='V'+k+(i===12?' (current)':'');o.disabled=i===12;choose.appendChild(o)}choose.onchange=()=>{if(choose.value)location.href=choose.value};
 p1();p2();p3();p4();p5();p6();show(0);
