@@ -68,13 +68,13 @@ function render3(){
  const col1=[a,c],col2=[b,d],u=[a*x,c*x],v=[b*y,d*y],r=[u[0]+v[0],u[1]+v[1]],target=[4,2];
  const pair=p=>"("+fmt(p[0])+","+fmt(p[1])+")";
  const equals=Math.abs(r[0]-4)<.001&&Math.abs(r[1]-2)<.001;
- set("p3formula","A = ["+fmt(a)+" "+fmt(b)+"; "+fmt(c)+" "+fmt(d)+"];   unknown vector x = ("+fmt(x)+", "+fmt(y)+")");
- set("p3computed","Ax = "+fmt(x)+pair(col1)+" + "+fmt(y)+pair(col2)+" = "+pair(r));
- set("p3target","Target b = (4,2). "+(equals?"Ax = b: both original conditions are satisfied.":"Ax ≠ b: the current matrix and input do not reach the target."));
+ set("p3formula","A = ["+fmt(a)+" "+fmt(b)+"; "+fmt(c)+" "+fmt(d)+"]"+(p3stage>=2?";  x = ("+fmt(x)+", "+fmt(y)+")":""));
+ set("p3computed",p3stage<3?"Next: use the input coordinates to scale each column.":p3stage===3?"First contribution = "+fmt(x)+pair(col1)+" = "+pair(u):"Ax = "+fmt(x)+pair(col1)+" + "+fmt(y)+pair(col2)+" = "+pair(r));
+ set("p3target",p3stage<5?"Target b = (4,2). Compare the output after completing the steps.":"Target b = (4,2). "+(equals?"Ax = b: both original conditions are satisfied.":"Ax ≠ b: the current matrix and input do not reach the target."));
  const stages=[
   ["Start with the original two constraints","ax + by = 4; cx + dy = 2","The rows of A encode the two original equations. The blue arrow is the required target b = (4,2); find an input whose output reaches it."],
   ["A: identify its two column vectors","A = [column 1 | column 2] = ["+pair(col1)+" | "+pair(col2)+"]","A is a matrix (a transformation), not a single vector. Its orange and green columns are the output vectors for the standard basis inputs (1,0) and (0,1)."],
-  ["x: choose the unknown input vector","x = ("+fmt(x)+","+fmt(y)+") = "+fmt(x)+"e₁ + "+fmt(y)+"e₂","The input vector x contains two unknown coordinates. These coordinates tell us how many copies of each column of A to use."],
+  ["x: choose the unknown input vector","x = ("+fmt(x)+","+fmt(y)+") = "+fmt(x)+"e₁ + "+fmt(y)+"e₂","The purple arrow previews the input vector x (using input coordinates). Its coordinates tell us how many copies of each column of A to use; the blue point remains the target in output space."],
   ["Multiply the first column by x",""+fmt(x)+" × "+pair(col1)+" = "+pair(u),"The orange column vector is scaled by the first coordinate of x. Its endpoint moves to the first contribution."],
   ["Multiply the second column by y and add",""+pair(u)+" + "+fmt(y)+" × "+pair(col2)+" = "+pair(r),"The green contribution starts at the orange arrow's tip. Its endpoint gives the sum of the two contributions."],
   ["Compare Ax with the required target b","Ax = "+pair(r)+";   b = "+pair(target)+(equals?";   Ax = b":";   Ax ≠ b"),"The purple arrow is the computed output Ax. The blue marker is the required target b. "+(equals?"They coincide: this input solves both original equations.":"They do not coincide. Try changing x and y (or A), then repeat the steps to see what changes.")]
@@ -87,7 +87,7 @@ function render3(){
  // b exists in output space before the input has been found.
  if(p3stage===0){arrow(g,0,0,...target,"#1479b9",3);dot(g,...target,"#1479b9",7)}
  if(p3stage===1){arrow(g,0,0,...col1,"#d07b27");arrow(g,0,0,...col2,"#15957b");dot(g,...target,"#1479b9",6)}
- if(p3stage===2){arrow(g,0,0,...col1,"#d07b27",3);arrow(g,0,0,...col2,"#15957b",3);dot(g,...target,"#1479b9",6)}
+ if(p3stage===2){arrow(g,0,0,x,y,"#8545c5",5);dot(g,...target,"#1479b9",6)}
  if(p3stage===3){arrow(g,0,0,...u,"#d07b27",5);dot(g,...target,"#1479b9",6)}
  if(p3stage===4){arrow(g,0,0,...u,"#d07b27");arrow(g,...u,...r,"#15957b",5);dot(g,...target,"#1479b9",6)}
  if(p3stage===5){arrow(g,0,0,...u,"#d07b27");arrow(g,...u,...r,"#15957b");arrow(g,0,0,...r,"#8545c5",5);dot(g,...target,"#1479b9",7)}
