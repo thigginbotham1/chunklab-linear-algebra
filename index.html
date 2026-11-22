@@ -6,54 +6,114 @@
 <title>Linear Algebra | ChunkNerd</title>
 <style>
 :root{color-scheme:dark;--bg:#071725;--bg2:#0e2b40;--panel:#10283a;--border:#2b4d61;--ink:#f4f1e9;--muted:#b4c9d5;--gold:#f3cc7b;--gold2:#ddad55;--teal:#a5dec9}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 70% -10%,#214b64 0%,transparent 45%),linear-gradient(160deg,#071725,#0b2131 60%,#071725);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;min-height:100vh}a{color:inherit}.wrap{max-width:1060px;margin:0 auto;padding:0 25px}header{border-bottom:1px solid #ffffff21;background:#071725c9}.nav{display:flex;gap:16px;justify-content:space-between;align-items:center;min-height:76px}.brand{text-decoration:none;font-family:Georgia,serif;color:var(--gold);font-size:1.45rem;letter-spacing:.015em}.navlinks{display:flex;gap:22px;font-size:.92rem}.navlinks a{text-decoration:none;color:#d3e4ed}.navlinks a:hover{text-decoration:underline}.hero{padding:67px 0 42px}.eyebrow{letter-spacing:.23em;font-size:.73rem;text-transform:uppercase;color:var(--gold);font-weight:700}.hero h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.65rem,6vw,4.55rem);line-height:1.1;letter-spacing:-.025em;font-weight:normal;margin:16px 0}.hero p{color:var(--muted);font-size:1.12rem;line-height:1.7;max-width:740px;margin:0}.hero .promise{color:var(--gold);font-style:italic;margin-top:18px;font-family:Georgia,serif;font-size:1.18rem}.intro{margin:12px 0 38px;padding:22px 25px;border:1px solid var(--border);background:#1230479e;border-radius:16px}.intro h2{margin:0 0 9px;font-size:1.15rem}.intro p{margin:0;color:var(--muted);line-height:1.65}.sectionheading{display:flex;gap:12px;align-items:end;justify-content:space-between;flex-wrap:wrap;margin-bottom:17px}.sectionheading h2{margin:0;font-family:Georgia,serif;font-size:1.85rem;font-weight:normal}.sectionheading span{color:var(--muted);font-size:.9rem}.lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.lesson{display:flex;gap:15px;align-items:center;border:1px solid var(--border);border-radius:13px;padding:16px;background:#10283ab0;min-height:93px}.number{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:11px;background:#224055;color:var(--gold);font-weight:800;font-size:.88rem}.lesson .content{min-width:0;flex:1}.lesson h3{font-size:1rem;font-weight:650;line-height:1.35;margin:0 0 5px}.status{font-size:.78rem;color:var(--muted)}.lesson.available{border-color:#b38c4d;background:linear-gradient(115deg,#253d45,#192b36)}.lesson.available .status{color:var(--teal)}.go{display:inline-block;margin-top:9px;padding:8px 12px;background:var(--gold);border-radius:7px;color:#1a2730;font-weight:750;text-decoration:none;font-size:.83rem}.go:hover{background:#ffe0a0}.lesson-group{margin:0 0 37px}.lesson-group-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin:0 0 7px}.lesson-group-heading h3{font-family:Georgia,serif;font-weight:normal;font-size:1.55rem;margin:0;color:var(--gold)}.lesson-group-range{font-size:.88rem;color:var(--teal);font-weight:650}.lesson-group-description{margin:0 0 16px;color:var(--muted);line-height:1.6;max-width:780px}.lesson-group .lessons{margin:0}.note{margin:24px 0 55px;color:var(--muted);font-size:.9rem;line-height:1.7}footer{border-top:1px solid #ffffff1f;padding:27px 0 36px;color:var(--muted);font-size:.85rem}footer a{color:var(--gold)}@media(max-width:690px){.nav{align-items:start;flex-direction:column;justify-content:center;gap:8px;padding:18px 0}.navlinks{gap:14px}.hero{padding:45px 0 31px}.lessons{grid-template-columns:1fr}.wrap{padding:0 18px}}
+
+/* Progressive-disclosure course map: course > major part > concept group > lesson */
+.course-map{margin:4px 0 35px}.map-intro{color:var(--muted);line-height:1.65;max-width:820px;margin:0 0 16px}.map-legend{display:flex;flex-wrap:wrap;gap:12px 24px;color:var(--muted);font-size:.85rem;margin:0 0 24px}.map-legend span{display:inline-flex;align-items:center;gap:7px}.legend-dot{width:8px;height:8px;border-radius:50%;display:inline-block}.legend-dot.ready{background:var(--teal)}.legend-dot.future{background:#738da0}
+.course-part{border:1px solid #3c5e72;border-radius:18px;margin:0 0 16px;background:#0d283b;overflow:hidden}.course-part>summary{display:flex;align-items:center;gap:17px;list-style:none;cursor:pointer;padding:23px 25px;background:linear-gradient(105deg,#173c50,#102b3e);position:relative}.course-part>summary::-webkit-details-marker,.concept-group>summary::-webkit-details-marker{display:none}.course-part>summary::after,.concept-group>summary::after{content:"⌄";color:var(--gold);font-size:1.45rem;line-height:1;flex:none;transition:transform .2s}.course-part[open]>summary::after,.concept-group[open]>summary::after{transform:rotate(180deg)}.course-part>summary:hover,.concept-group>summary:hover{background-color:#244659}.course-part>summary:focus-visible,.concept-group>summary:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}.part-mark{font-family:Georgia,serif;color:var(--gold);font-size:2rem;background:#294a5a;border:1px solid #547587;display:grid;place-items:center;border-radius:12px;width:64px;height:65px;flex:none}.part-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:5px}.part-kicker{text-transform:uppercase;letter-spacing:.13em;color:var(--teal);font-size:.7rem;font-weight:800}.part-info strong{font-family:Georgia,serif;font-size:1.6rem;font-weight:normal}.part-desc{font-size:.9rem;color:var(--muted);line-height:1.5}.part-count{font-weight:700;white-space:nowrap;color:var(--gold);font-size:.94rem;text-align:right}.part-count small{display:block;color:var(--muted);font-size:.76rem;font-weight:400;margin-top:7px}.part-body{padding:20px 24px 24px}
+.concept-group{border:1px solid var(--border);border-radius:12px;margin-bottom:11px;background:#0e2435;overflow:hidden}.concept-group:last-child{margin-bottom:0}.concept-group>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:13px;padding:16px 18px}.group-label{display:flex;align-items:center;gap:13px;flex:1;min-width:0}.group-index{flex:none;color:var(--gold);font-size:.78rem;font-weight:800;border:1px solid #4a6879;border-radius:8px;padding:8px}.group-text{display:flex;flex-direction:column;gap:4px;min-width:0}.group-text strong{font-size:1.03rem}.group-text small{color:var(--muted);line-height:1.4;font-size:.83rem}.group-meta{color:var(--teal);font-size:.78rem;white-space:nowrap}.group-body{padding:0 17px 17px}.lesson.planned{border-color:#355063;background:#0b2130;opacity:.82}.lesson.planned .number{color:#c4d2dc;background:#263d4b}.lesson.planned .status{color:#a2bacb}.lesson .content h4{font-size:1rem;font-weight:650;line-height:1.35;margin:0 0 6px}
+@media(max-width:690px){.course-part>summary{padding:17px 13px;gap:10px;flex-wrap:wrap}.part-mark{width:44px;height:48px;font-size:1.5rem}.part-info strong{font-size:1.28rem}.part-count{margin-left:54px;text-align:left}.part-count small{display:inline;margin-left:8px}.part-body{padding:12px}.concept-group>summary{flex-wrap:wrap;padding:13px}.group-meta{margin-left:46px}.group-body{padding:0 12px 12px}}
+
 </style>
 </head>
 <body>
 <header><div class="wrap nav"><a class="brand" href="https://cogitoergocreo.com/chunknerd/">ChunkNerd</a><nav class="navlinks" aria-label="Main navigation"><a href="https://cogitoergocreo.com/chunknerd/">All courses</a><a href="https://cogitoergocreo.com/">Cogito, Ergo Creo</a></nav></div></header>
 <main class="wrap">
 <section class="hero"><div class="eyebrow">ChunkNerd · Course Library</div><h1>Linear Algebra</h1><p>Build an understanding of vectors, matrices, transformations, and the connections between them. Explore ideas through interactive graphs, mathematical relationships, and multiple perspectives.</p><p class="promise">Big Ideas. Manageable Pieces.</p></section>
-<section class="intro" aria-label="Course introduction"><h2>Learn by doing</h2><p>Each lesson invites you to experiment, observe what changes, and connect the visual experience to the mathematics. All sixteen lessons (V01–V16) are available in this local development copy. Each lesson is marked accepted and can be opened directly from the course library.</p></section>
-<section aria-labelledby="lesson-list"><div class="sectionheading"><h2 id="lesson-list">Course lessons</h2><span>16 accepted lessons in the current course sequence</span></div>
-<section class="lesson-group" aria-labelledby="group-1">
-<div class="lesson-group-heading"><h3 id="group-1">The Language of Vectors</h3><span class="lesson-group-range">V01–V04 · 4 lessons</span></div>
-<p class="lesson-group-description">Meet vectors, describe them with coordinates, understand the zero vector, and learn how vectors combine.</p>
-<div class="lessons">
-<div class="lesson available"><span class="number">V01</span><div class="content"><h3>Vectors</h3><div class="status">Accepted</div><a class="go" href="lessons/V01/index.html">Open V01 lesson →</a></div></div>
+<section class="intro" aria-label="Course introduction"><h2>Learn by doing</h2><p>Each lesson invites you to experiment, observe what changes, and connect the visual experience to the mathematics. The course is organized into three major parts. Open a part to explore its four concept groups, then open a group to see up to four lessons. V01–V16 are accepted and available; later lessons are a provisional roadmap.</p></section>
+<section class="course-map" aria-labelledby="lesson-list">
+<div class="sectionheading"><h2 id="lesson-list">Your learning map</h2><span>3 major parts · 12 concept groups · up to 4 lessons per group</span></div>
+<p class="map-intro">Begin with a major part, then open a concept group to see its lessons. Only developed lessons have an Open lesson link. Planned lessons show the future direction of the course, not a required fixed sequence.</p>
+<div class="map-legend"><span><i class="legend-dot ready"></i>16 accepted lessons</span><span><i class="legend-dot future"></i>28 planned lessons</span><span>Future lesson numbers and topics may change as the course develops.</span></div>
+<details class="course-part" open>
+<summary><span class="part-mark">I</span><span class="part-info"><span class="part-kicker">Part 1 · Available now</span><strong>Foundations</strong><span class="part-desc">Represent vectors, combine them, transform spaces, and solve linear systems.</span></span><span class="part-count">V01–V16<small>4 concept groups</small></span></summary>
+<div class="part-body"><details class="concept-group" open>
+<summary><span class="group-label"><span class="group-index">01</span><span class="group-text"><strong>The Language of Vectors</strong><small>Vectors, coordinates, the zero vector, and vector addition.</small></span></span><span class="group-meta">V01–V04 · 4 accepted</span></summary>
+<div class="group-body"><div class="lessons"><div class="lesson available"><span class="number">V01</span><div class="content"><h3>Vectors</h3><div class="status">Accepted</div><a class="go" href="lessons/V01/index.html">Open V01 lesson →</a></div></div>
 <div class="lesson available"><span class="number">V02</span><div class="content"><h3>Coordinates and Bases</h3><div class="status">Accepted</div><a class="go" href="lessons/V02/index.html">Open V02 lesson →</a></div></div>
 <div class="lesson available"><span class="number">V03</span><div class="content"><h3>Zero Vector</h3><div class="status">Accepted</div><a class="go" href="lessons/V03/index.html">Open V03 lesson →</a></div></div>
-<div class="lesson available"><span class="number">V04</span><div class="content"><h3>Vector Addition</h3><div class="status">Accepted</div><a class="go" href="lessons/V04/index.html">Open V04 lesson →</a></div></div>
-</div>
-</section>
-<section class="lesson-group" aria-labelledby="group-2">
-<div class="lesson-group-heading"><h3 id="group-2">Building with Vectors</h3><span class="lesson-group-range">V05–V08 · 4 lessons</span></div>
-<p class="lesson-group-description">Scale vectors, construct linear combinations, investigate reachable spaces, and discover independent directions.</p>
-<div class="lessons">
-<div class="lesson available"><span class="number">V05</span><div class="content"><h3>Scalar Multiplication</h3><div class="status">Accepted</div><a class="go" href="lessons/V05/index.html">Open V05 lesson →</a></div></div>
+<div class="lesson available"><span class="number">V04</span><div class="content"><h3>Vector Addition</h3><div class="status">Accepted</div><a class="go" href="lessons/V04/index.html">Open V04 lesson →</a></div></div></div></div>
+</details>
+<details class="concept-group">
+<summary><span class="group-label"><span class="group-index">02</span><span class="group-text"><strong>Building with Vectors</strong><small>Scaling, combinations, span, and independent directions.</small></span></span><span class="group-meta">V05–V08 · 4 accepted</span></summary>
+<div class="group-body"><div class="lessons"><div class="lesson available"><span class="number">V05</span><div class="content"><h3>Scalar Multiplication</h3><div class="status">Accepted</div><a class="go" href="lessons/V05/index.html">Open V05 lesson →</a></div></div>
 <div class="lesson available"><span class="number">V06</span><div class="content"><h3>Linear Combinations</h3><div class="status">Accepted</div><a class="go" href="lessons/V06/index.html">Open V06 lesson →</a></div></div>
 <div class="lesson available"><span class="number">V07</span><div class="content"><h3>Span and Reachability</h3><div class="status">Accepted</div><a class="go" href="lessons/V07/index.html">Open V07 lesson →</a></div></div>
-<div class="lesson available"><span class="number">V08</span><div class="content"><h3>Linear Independence and Dependence</h3><div class="status">Accepted</div><a class="go" href="lessons/V08/index.html">Open V08 lesson →</a></div></div>
-</div>
-</section>
-<section class="lesson-group" aria-labelledby="group-3">
-<div class="lesson-group-heading"><h3 id="group-3">Matrices and Transformations</h3><span class="lesson-group-range">V09–V12 · 4 lessons</span></div>
-<p class="lesson-group-description">Use matrices to describe transformations, combine operations, and discover when a transformation can be reversed.</p>
-<div class="lessons">
-<div class="lesson available"><span class="number">V09</span><div class="content"><h3>Matrices: Organized Vectors and Transformations</h3><div class="status">Accepted</div><a class="go" href="lessons/V09/index.html">Open V09 lesson →</a></div></div>
+<div class="lesson available"><span class="number">V08</span><div class="content"><h3>Linear Independence and Dependence</h3><div class="status">Accepted</div><a class="go" href="lessons/V08/index.html">Open V08 lesson →</a></div></div></div></div>
+</details>
+<details class="concept-group">
+<summary><span class="group-label"><span class="group-index">03</span><span class="group-text"><strong>Matrices and Transformations</strong><small>Matrices, matrix–vector products, composition, and inverses.</small></span></span><span class="group-meta">V09–V12 · 4 accepted</span></summary>
+<div class="group-body"><div class="lessons"><div class="lesson available"><span class="number">V09</span><div class="content"><h3>Matrices: Organized Vectors and Transformations</h3><div class="status">Accepted</div><a class="go" href="lessons/V09/index.html">Open V09 lesson →</a></div></div>
 <div class="lesson available"><span class="number">V10</span><div class="content"><h3>Matrix–Vector Multiplication</h3><div class="status">Accepted</div><a class="go" href="lessons/V10/index.html">Open V10 lesson →</a></div></div>
 <div class="lesson available"><span class="number">V11</span><div class="content"><h3>Composition of Linear Transformations</h3><div class="status">Accepted</div><a class="go" href="lessons/V11/index.html">Open V11 lesson →</a></div></div>
-<div class="lesson available"><span class="number">V12</span><div class="content"><h3>Inverse Transformations</h3><div class="status">Accepted</div><a class="go" href="lessons/V12/index.html">Open V12 lesson →</a></div></div>
-</div>
-</section>
-<section class="lesson-group" aria-labelledby="group-4">
-<div class="lesson-group-heading"><h3 id="group-4">Solving Linear Systems</h3><span class="lesson-group-range">V13–V16 · 4 lessons</span></div>
-<p class="lesson-group-description">Solve simultaneous equations, use elimination, interpret pivots and free variables, and describe complete solution sets.</p>
-<div class="lessons">
-<div class="lesson available"><span class="number">V13</span><div class="content"><h3>Systems of Linear Equations</h3><div class="status">Accepted</div><a class="go" href="lessons/V13/index.html">Open V13 lesson →</a></div></div>
+<div class="lesson available"><span class="number">V12</span><div class="content"><h3>Inverse Transformations</h3><div class="status">Accepted</div><a class="go" href="lessons/V12/index.html">Open V12 lesson →</a></div></div></div></div>
+</details>
+<details class="concept-group">
+<summary><span class="group-label"><span class="group-index">04</span><span class="group-text"><strong>Solving Linear Systems</strong><small>Equations, elimination, pivots, and parametric solution sets.</small></span></span><span class="group-meta">V13–V16 · 4 accepted</span></summary>
+<div class="group-body"><div class="lessons"><div class="lesson available"><span class="number">V13</span><div class="content"><h3>Systems of Linear Equations</h3><div class="status">Accepted</div><a class="go" href="lessons/V13/index.html">Open V13 lesson →</a></div></div>
 <div class="lesson available"><span class="number">V14</span><div class="content"><h3>Gaussian Elimination</h3><div class="status">Accepted</div><a class="go" href="lessons/V14/index.html">Open V14 lesson →</a></div></div>
 <div class="lesson available"><span class="number">V15</span><div class="content"><h3>Pivots, Rank, and Free Variables</h3><div class="status">Accepted</div><a class="go" href="lessons/V15/index.html">Open V15 lesson →</a></div></div>
-<div class="lesson available"><span class="number">V16</span><div class="content"><h3>Parametric Solution Sets and Null Space</h3><div class="status">Accepted</div><a class="go" href="lessons/V16/index.html">Open V16 lesson →</a></div></div>
-</div>
-</section></section>
+<div class="lesson available"><span class="number">V16</span><div class="content"><h3>Parametric Solution Sets and Null Space</h3><div class="status">Accepted</div><a class="go" href="lessons/V16/index.html">Open V16 lesson →</a></div></div></div></div>
+</details></div>
+</details>
+<details class="course-part">
+<summary><span class="part-mark">II</span><span class="part-info"><span class="part-kicker">Part 2 · Future curriculum</span><strong>Structure &amp; Geometry</strong><span class="part-desc">Understand vector-space structure, determinants, orthogonality, and approximation.</span></span><span class="part-count">V17–V30<small>4 concept groups</small></span></summary>
+<div class="part-body"><details class="concept-group">
+<summary><span class="group-label"><span class="group-index">05</span><span class="group-text"><strong>The Structure of Vector Spaces</strong><small>Subspaces, bases, dimensions, and rank–nullity.</small></span></span><span class="group-meta">V17–V20 · 4 planned</span></summary>
+<div class="group-body"><div class="lessons"><div class="lesson planned"><span class="number">V17</span><div class="content"><h4>Subspaces and Closure</h4><div class="status">Planned · not yet developed</div></div></div>
+<div class="lesson planned"><span class="number">V18</span><div class="content"><h4>Fundamental Subspaces</h4><div class="status">Planned · not yet developed</div></div></div>
+<div class="lesson planned"><span class="number">V19</span><div class="content"><h4>Bases and Dimension</h4><div class="status">Planned · not yet developed</div></div></div>
+<div class="lesson planned"><span class="number">V20</span><div class="content"><h4>Rank–Nullity</h4><div class="status">Planned · not yet developed</div></div></div></div></div>
+</details>
+<details class="concept-group">
+<summary><span class="group-label"><span class="group-index">06</span><span class="group-text"><strong>Matrix Structure and Determinants</strong><small>Change of basis, determinants, and invertibility.</small></span></span><span class="group-meta">V21–V23 · 3 planned</span></summary>
+<div class="group-body"><div class="lessons"><div class="lesson planned"><span class="number">V21</span><div class="content"><h4>Change of Basis</h4><div class="status">Planned · not yet developed</div></div></div>
+<div class="lesson planned"><span class="number">V22</span><div class="content"><h4>Determinants and Volume</h4><div class="status">Planned · not yet developed</div></div></div>
+<div class="lesson planned"><span class="number">V23</span><div class="content"><h4>Determinants and Invertibility</h4><div class="status">Planned · not yet developed</div></div></div></div></div>
+</details>
+<details class="concept-group">
+<summary><span class="group-label"><span class="group-index">07</span><span class="group-text"><strong>Orthogonality and Projection</strong><small>Angles, orthogonal spaces, projections, and Gram–Schmidt.</small></span></span><span class="group-meta">V24–V27 · 4 planned</span></summary>
+<div class="group-body"><div class="lessons"><div class="lesson planned"><span class="number">V24</span><div class="content"><h4>Inner Products and Angles</h4><div class="status">Planned · not yet developed</div></div></div>
+<div class="lesson planned"><span class="number">V25</span><div class="content"><h4>Orthogonal Subspaces</h4><div class="status">Planned · not yet developed</div></div></div>
+<div class="lesson planned"><span class="number">V26</span><div class="content"><h4>Projections</h4><div class="status">Planned · not yet developed</div></div></div>
+<div class="lesson planned"><span class="number">V27</span><div class="content"><h4>Gram–Schmidt</h4><div class="status">Planned · not yet developed</div></div></div></div></div>
+</details>
+<details class="concept-group">
+<summary><span class="group-label"><span class="group-index">08</span><span class="group-text"><strong>Approximation and Computation</strong><small>Least squares, factorizations, and computational accuracy.</small></span></span><span class="group-meta">V28–V30 · 3 planned</span></summary>
+<div class="group-body"><div class="lessons"><div class="lesson planned"><span class="number">V28</span><div class="content"><h4>Least Squares</h4><div class="status">Planned · not yet developed</div></div></div>
+<div class="lesson planned"><span class="number">V29</span><div class="content"><h4>QR and LU Factorizations</h4><div class="status">Planned · not yet developed</div></div></div>
+<div class="lesson planned"><span class="number">V30</span><div class="content"><h4>Numerical Accuracy and Pseudoinverses</h4><div class="status">Planned · not yet developed</div></div></div></div></div>
+</details></div>
+</details>
+<details class="course-part">
+<summary><span class="part-mark">III</span><span class="part-info"><span class="part-kicker">Part 3 · Future curriculum</span><strong>Spectral Theory &amp; Beyond</strong><span class="part-desc">Explore eigenstructure, dynamical systems, and abstract linear algebra.</span></span><span class="part-count">V31–V44<small>4 concept groups</small></span></summary>
+<div class="part-body"><details class="concept-group">
+<summary><span class="group-label"><span class="group-index">09</span><span class="group-text"><strong>Eigenvalues and Eigenvectors</strong><small>Invariant directions, eigenvalues, eigenspaces, and diagonalization.</small></span></span><span class="group-meta">V31–V34 · 4 planned</span></summary>
+<div class="group-body"><div class="lessons"><div class="lesson planned"><span class="number">V31</span><div class="content"><h4>Eigenvectors</h4><div class="status">Planned · not yet developed</div></div></div>
+<div class="lesson planned"><span class="number">V32</span><div class="content"><h4>Eigenvalues and Characteristic Polynomials</h4><div class="status">Planned · not yet developed</div></div></div>
+<div class="lesson planned"><span class="number">V33</span><div class="content"><h4>Eigenspaces and Multiplicity</h4><div class="status">Planned · not yet developed</div></div></div>
+<div class="lesson planned"><span class="number">V34</span><div class="content"><h4>Diagonalization</h4><div class="status">Planned · not yet developed</div></div></div></div></div>
+</details>
+<details class="concept-group">
+<summary><span class="group-label"><span class="group-index">10</span><span class="group-text"><strong>Spectral Structure</strong><small>Spectral theorem, quadratic forms, SVD, and approximation.</small></span></span><span class="group-meta">V35–V38 · 4 planned</span></summary>
+<div class="group-body"><div class="lessons"><div class="lesson planned"><span class="number">V35</span><div class="content"><h4>Symmetric Matrices and the Spectral Theorem</h4><div class="status">Planned · not yet developed</div></div></div>
+<div class="lesson planned"><span class="number">V36</span><div class="content"><h4>Quadratic Forms</h4><div class="status">Planned · not yet developed</div></div></div>
+<div class="lesson planned"><span class="number">V37</span><div class="content"><h4>Singular Value Decomposition</h4><div class="status">Planned · not yet developed</div></div></div>
+<div class="lesson planned"><span class="number">V38</span><div class="content"><h4>Low-Rank Approximation</h4><div class="status">Planned · not yet developed</div></div></div></div></div>
+</details>
+<details class="concept-group">
+<summary><span class="group-label"><span class="group-index">11</span><span class="group-text"><strong>Linear Systems in Motion</strong><small>Matrix powers, continuous evolution, and stability.</small></span></span><span class="group-meta">V39–V41 · 3 planned</span></summary>
+<div class="group-body"><div class="lessons"><div class="lesson planned"><span class="number">V39</span><div class="content"><h4>Matrix Powers</h4><div class="status">Planned · not yet developed</div></div></div>
+<div class="lesson planned"><span class="number">V40</span><div class="content"><h4>Matrix Exponentials and Differential Systems</h4><div class="status">Planned · not yet developed</div></div></div>
+<div class="lesson planned"><span class="number">V41</span><div class="content"><h4>Stability and Long-Term Behavior</h4><div class="status">Planned · not yet developed</div></div></div></div></div>
+</details>
+<details class="concept-group">
+<summary><span class="group-label"><span class="group-index">12</span><span class="group-text"><strong>Abstract Linear Algebra</strong><small>Abstract operators, dual spaces, and complex vector spaces.</small></span></span><span class="group-meta">V42–V44 · 3 planned</span></summary>
+<div class="group-body"><div class="lessons"><div class="lesson planned"><span class="number">V42</span><div class="content"><h4>Abstract Vector Spaces and Operators</h4><div class="status">Planned · not yet developed</div></div></div>
+<div class="lesson planned"><span class="number">V43</span><div class="content"><h4>Dual Spaces and Linear Functionals</h4><div class="status">Planned · not yet developed</div></div></div>
+<div class="lesson planned"><span class="number">V44</span><div class="content"><h4>Complex Vector Spaces and Hermitian Operators</h4><div class="status">Planned · not yet developed</div></div></div></div></div>
+</details></div>
+</details>
+</section>
 <p class="note">This is the local development version of ChunkNerd Linear Algebra. Lesson files open directly from this copy; the public website is updated separately.</p>
 </main>
 <footer><div class="wrap">ChunkNerd · Interactive learning by <a href="https://cogitoergocreo.com/">Cogito, Ergo Creo</a> · Creating a Brighter Tomorrow</div></footer>
